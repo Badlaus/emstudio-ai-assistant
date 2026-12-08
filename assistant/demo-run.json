@@ -1,0 +1,12 @@
+{
+  "project_id": "demo",
+  "project_revision": 2,
+  "model": "Одиночная сфера",
+  "run": {
+    "id": "DEMO-001",
+    "project_revision": 1,
+    "status": "completed",
+    "input": {"radius_mm": 1, "medium": "вакуум", "panels": 320},
+    "result": {"quantity": "ёмкость", "value": 110.011, "unit": "фФ"}
+  }
+}

@@ -1,0 +1,66 @@
+name: emstudio-local-assistant
+
+services:
+  assistant:
+    build:
+      context: .
+      dockerfile: assistant/Dockerfile
+    environment:
+      LLM_BASE_URL: ${LLM_BASE_URL:-}
+      LLM_MODEL: ${LLM_MODEL:-}
+      LLM_API_KEY: ${LLM_API_KEY:-}
+      LLM_TIMEOUT_SECONDS: ${LLM_TIMEOUT_SECONDS:-90}
+      EMBEDDING_BASE_URL: ${EMBEDDING_BASE_URL:-}
+      EMBEDDING_MODEL: ${EMBEDDING_MODEL:-}
+      KB_DB_PATH: /data/knowledge.sqlite3
+    volumes:
+      - knowledge_data:/data
+    extra_hosts:
+      - host.docker.internal:host-gateway
+    healthcheck:
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:8000/health', timeout=2).close()"]
+      interval: 5s
+      timeout: 4s
+      retries: 12
+    restart: unless-stopped
+
+  n8n:
+    build:
+      context: .
+      dockerfile: workflows/Dockerfile
+    entrypoint: ["tini", "--", "/bin/sh", "/opt/emstudio/publish-and-start.sh"]
+    depends_on:
+      assistant:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:${N8N_PORT:-5689}:5678"
+    volumes:
+      - n8n_data:/home/node/.n8n
+    extra_hosts:
+      - host.docker.internal:host-gateway
+    environment:
+      N8N_HOST: localhost
+      N8N_PROTOCOL: http
+      N8N_EDITOR_BASE_URL: http://localhost:${N8N_PORT:-5689}
+      N8N_WEBHOOK_URL: http://localhost:${N8N_PORT:-5689}/
+      N8N_SECURE_COOKIE: "false"
+      N8N_DIAGNOSTICS_ENABLED: "false"
+      N8N_VERSION_NOTIFICATIONS_ENABLED: "false"
+      N8N_TEMPLATES_ENABLED: "false"
+      N8N_PERSONALIZATION_ENABLED: "false"
+      N8N_COMMUNITY_PACKAGES_ENABLED: "false"
+      N8N_SSRF_PROTECTION_ENABLED: "true"
+      N8N_SSRF_ALLOWED_HOSTNAMES: assistant,host.docker.internal${LLM_ALLOWED_HOST:+,${LLM_ALLOWED_HOST}}
+      EXECUTIONS_DATA_SAVE_ON_SUCCESS: none
+      EXECUTIONS_DATA_SAVE_ON_ERROR: none
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:5678/healthz/readiness').then(r => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"]
+      interval: 3s
+      timeout: 3s
+      start_period: 120s
+      retries: 20
+    restart: unless-stopped
+
+volumes:
+  n8n_data:
+  knowledge_data:

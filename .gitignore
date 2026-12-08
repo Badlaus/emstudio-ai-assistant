@@ -1,0 +1,54 @@
+.env
+.DS_Store
+__pycache__/
+*.py[cod]
+# Environment and secrets
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+
+# System files
+.DS_Store
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# Runtime databases
+*.sqlite
+*.sqlite3
+*.db
+*.db-wal
+*.db-shm
+*.sqlite-wal
+*.sqlite-shm
+*.sqlite3-wal
+*.sqlite3-shm
+
+# Runtime data
+.n8n/
+n8n_data/
+ollama_data/
+logs/
+*.log
+
+# Backup files
+*.bak
+*.tmp
+
+# AI models
+*.gguf
+*.safetensors
+
+# IDE
+.idea/
+.vscode/
+
+# Archives
+*.zip
+*.tar.gz

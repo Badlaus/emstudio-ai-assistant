@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EMstudio · Схемы n8n</title>
+<style>
+:root{color-scheme:light dark;font:15px/1.4 system-ui,sans-serif}*{box-sizing:border-box}body{margin:0;height:100dvh;display:flex;flex-direction:column;background:Canvas;color:CanvasText}
+header{display:flex;align-items:center;flex-wrap:wrap;gap:.6rem 1.2rem;padding:.65rem 1rem;border-bottom:1px solid color-mix(in srgb,CanvasText 22%,transparent)}
+h1{font-size:1rem;margin:0}nav{display:flex;flex-wrap:wrap;gap:.25rem}nav a{padding:.36rem .7rem;text-decoration:none;color:inherit;border-radius:.35rem}
+nav a[aria-current]{background:#265179;color:white}a:focus-visible{outline:2px solid #3689e9}iframe{flex:1;width:100%;min-height:0;border:0}
+#status{position:fixed;inset:50% auto auto 50%;transform:translate(-50%,-50%);padding:.55rem 1rem;background:Canvas;border-radius:.3rem}
+</style>
+<script src="./emstudio-preview.js" defer></script>
+</head>
+<body>
+<header><h1>EMstudio · n8n</h1><nav aria-label="Схемы">
+<a href="#entry">Приём запроса</a><a href="#answer">Ответ помощника</a><a href="#index">Индексация справки</a>
+</nav></header>
+<iframe id="canvas" title="Схема n8n"></iframe><div id="status" role="status">Загружается схема…</div>
+</body>
+</html>

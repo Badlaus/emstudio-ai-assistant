@@ -1,0 +1,211 @@
+{
+  "id": "emstudioIndex1",
+  "name": "EMStudio • Индексация справки в SQLite",
+  "nodes": [
+    {
+      "id": "31d7083b-4e78-5b29-9e5f-739682200346",
+      "name": "Запустить из редактора",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -620,
+        -80
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "f79b34f3-f852-5d8e-9eb2-5e3fc891345c",
+      "name": "Переиндексировать по запросу",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        -620,
+        120
+      ],
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "emstudio-reindex",
+        "responseMode": "lastNode",
+        "responseData": "firstEntryJson",
+        "options": {}
+      },
+      "webhookId": "31211042-947a-5df8-808b-b9a34fbaae3c"
+    },
+    {
+      "id": "5988349f-778c-5e36-9c8d-40b03dad9e06",
+      "name": "Загрузить файлы справки",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        -360,
+        0
+      ],
+      "parameters": {
+        "method": "GET",
+        "url": "http://assistant:8000/kb/documents",
+        "options": {
+          "timeout": 90000
+        }
+      }
+    },
+    {
+      "id": "802e8219-1f09-5aa2-b1af-c1ba01b2ebdd",
+      "name": "Выделить подразделы статей",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -100,
+        0
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const { documents, source_version } = $input.first().json;\nif (!Array.isArray(documents) || documents.length === 0) {\n  throw new Error('Список документов пуст.');\n}\nreturn documents.flatMap(doc => doc.sections.map((section, index) => {\n  const heading = section.title.trim();\n  return {\n    json: {\n      source_version,\n      section: {\n        document_id: doc.id,\n        ordinal: index + 1,\n        title: heading.startsWith(doc.title) ? heading : doc.title + ' — ' + heading,\n        heading,\n        url: section.url || doc.url,\n        local_anchor: section.local_anchor || '',\n        text: section.text,\n      },\n    },\n  };\n}));"
+      }
+    },
+    {
+      "id": "95d0ceac-a211-5a4e-9633-f3e847c9ea99",
+      "name": "Собрать пакет подразделов",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        160,
+        0
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const rows = $input.all();\nconst source_version = rows[0].json.source_version;\nconst sections = rows.map(row => row.json.section);\nreturn [{ json: { source_version, sections } }];"
+      }
+    },
+    {
+      "id": "9c020915-a3da-5e61-afbd-5eb0f97efc8a",
+      "name": "Разбить текст и выделить термины",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        420,
+        0
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://assistant:8000/kb/prepare",
+        "options": {
+          "timeout": 90000
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ $json }}"
+      }
+    },
+    {
+      "id": "b9ee8372-7175-5587-b53f-e7d652048767",
+      "name": "Опубликовать SQLite-индекс",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        680,
+        0
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://assistant:8000/kb/publish",
+        "options": {
+          "timeout": 90000
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ $json }}"
+      },
+      "notes": "Публикует текстовый индекс. При включённом поиске по смыслу сервис отдельно готовит векторы для опубликованной версии."
+    },
+    {
+      "id": "da3891a6-dedd-4e13-ac58-9bf30d603e2c",
+      "name": "Как устроена база справки",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -400,
+        -345
+      ],
+      "parameters": {
+        "width": 1080,
+        "height": 235,
+        "color": 4,
+        "content": "## Как обновляется справка EMStudio\n\n**Источник.** n8n читает 26 статей из /app/knowledge и передаёт подразделы в Python для подготовки фрагментов.\n\n**База.** В томе knowledge_data лежит /data/knowledge.sqlite3 с цитатами, ссылками, терминами и диагностическими строками. Тексты и их версия обновляются одной транзакцией.\n\n**Поиск по смыслу.** При включённом гибридном поиске Python строит векторы для опубликованной версии в фоне. Пока они готовятся, справка доступна через поиск по словам."
+      }
+    }
+  ],
+  "connections": {
+    "Запустить из редактора": {
+      "main": [
+        [
+          {
+            "node": "Загрузить файлы справки",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Переиндексировать по запросу": {
+      "main": [
+        [
+          {
+            "node": "Загрузить файлы справки",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Загрузить файлы справки": {
+      "main": [
+        [
+          {
+            "node": "Выделить подразделы статей",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Выделить подразделы статей": {
+      "main": [
+        [
+          {
+            "node": "Собрать пакет подразделов",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Собрать пакет подразделов": {
+      "main": [
+        [
+          {
+            "node": "Разбить текст и выделить термины",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Разбить текст и выделить термины": {
+      "main": [
+        [
+          {
+            "node": "Опубликовать SQLite-индекс",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "active": false,
+  "versionId": "15c67b17-a772-403c-8386-87d7fb99cdd8",
+  "tags": []
+}

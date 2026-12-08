@@ -1,0 +1,355 @@
+{
+  "id": "emstudioHelpLocal1",
+  "name": "EMStudio • Помощник САПР",
+  "nodes": [
+    {
+      "id": "6dd4a45c-e1b6-4b2b-9386-1b564f52b4ee",
+      "name": "Как устроен вход",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -912,
+        -360
+      ],
+      "parameters": {
+        "height": 175,
+        "width": 960,
+        "color": 5,
+        "content": "## Помощник EMStudio\nВебхук принимает запрос из САПР, форма — вопрос из браузера. Обе ветки открывают [общий workflow](./emstudioCore1), где видны поиск, обращение к модели и чтение результата. [Индексация справки](./emstudioIndex1) обновляет базу отдельно."
+      }
+    },
+    {
+      "id": "1d6f6fd7-ecb4-4be8-b91b-39583ac7708b",
+      "name": "Вопрос из САПР",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        -840,
+        -60
+      ],
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "emstudio-help",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "webhookId": "d3896f03-7517-4871-8ce8-de7333ab88e2",
+      "notes": "POST /webhook/emstudio-help. Ответ содержит статус, текст, режим и использованные источники."
+    },
+    {
+      "id": "dccc0475-739f-4c0c-a92c-230b0769f3b9",
+      "name": "Прочитать JSON запроса",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -570,
+        -60
+      ],
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "={{ typeof $json.body === 'object' && $json.body !== null && !Array.isArray($json.body) ? $json.body : {} }}",
+        "options": {}
+      },
+      "notes": "Проверку вопроса и имени проекта выполняет общий workflow. В него поступает только тело запроса."
+    },
+    {
+      "id": "140fd27d-b6d5-4949-b026-d35b3bf3b38e",
+      "name": "Обработать запрос САПР",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.4,
+      "position": [
+        -300,
+        -60
+      ],
+      "parameters": {
+        "source": "database",
+        "workflowId": {
+          "__rl": true,
+          "value": "emstudioCore1",
+          "mode": "id",
+          "cachedResultName": "EMStudio • Логика помощника"
+        },
+        "mode": "each",
+        "options": {
+          "waitForSubWorkflow": true
+        }
+      },
+      "notes": "Передаёт один вопрос в «EMStudio • Логика помощника» и ждёт итоговый HTTP-статус и тело ответа.",
+      "onError": "continueRegularOutput"
+    },
+    {
+      "id": "a8a4babd-f27e-4ce3-b00d-7aa24b38fb70",
+      "name": "Вернуть ответ помощника",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.4,
+      "position": [
+        40,
+        -60
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ $json.body || { error: 'Помощник временно недоступен. Повторите запрос позже.' } }}",
+        "options": {
+          "responseCode": "={{ $json.statusCode || 503 }}"
+        }
+      },
+      "notes": "Передаёт САПР статус и тело ответа. Сбой при вызове дочернего workflow возвращает HTTP 503."
+    },
+    {
+      "id": "6c395995-e8be-4846-bfbb-0518f531e002",
+      "name": "Форма вопроса",
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.4,
+      "position": [
+        -840,
+        210
+      ],
+      "parameters": {
+        "formTitle": "Помощник EMStudio",
+        "formDescription": "Задайте вопрос по справке. Для просмотра демонстрационного результата выберите учебный проект.",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Ваш вопрос",
+              "fieldName": "question",
+              "fieldType": "textarea",
+              "placeholder": "Почему кнопка «Рассчитать» недоступна?",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Результаты расчёта",
+              "fieldName": "useDemo",
+              "fieldType": "checkbox",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Использовать учебный проект"
+                  }
+                ]
+              },
+              "limitSelection": "unlimited",
+              "requiredField": false
+            }
+          ]
+        },
+        "responseMode": "lastNode",
+        "options": {
+          "path": "emstudio-ask",
+          "appendAttribution": false,
+          "buttonLabel": "Получить ответ"
+        }
+      },
+      "webhookId": "17e8fd1b-4441-472f-b0a8-1f9929c5dfc3",
+      "notes": "GET /form/emstudio-ask. После отправки браузер показывает ответ на этой же форме."
+    },
+    {
+      "id": "9bee1cdb-ce09-441d-9be7-74f836284f69",
+      "name": "Прочитать поля формы",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -570,
+        210
+      ],
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "={{ Array.isArray($json.useDemo) && $json.useDemo.includes('Использовать учебный проект') ? {question: $json.question, project: 'demo'} : {question: $json.question} }}",
+        "options": {}
+      },
+      "notes": "Флажок формы разрешает чтение учебного проекта demo."
+    },
+    {
+      "id": "ab3eed1d-1ce4-41c0-8ec5-4aea41605aba",
+      "name": "Обработать вопрос из формы",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.4,
+      "position": [
+        -300,
+        210
+      ],
+      "parameters": {
+        "source": "database",
+        "workflowId": {
+          "__rl": true,
+          "value": "emstudioCore1",
+          "mode": "id",
+          "cachedResultName": "EMStudio • Логика помощника"
+        },
+        "mode": "each",
+        "options": {
+          "waitForSubWorkflow": true
+        }
+      },
+      "notes": "Передаёт один вопрос в «EMStudio • Логика помощника» и ждёт итоговый HTTP-статус и тело ответа.",
+      "onError": "continueRegularOutput"
+    },
+    {
+      "id": "f33e3abb-d737-44a4-bfb4-0c2f42f896e5",
+      "name": "Ответ в форме",
+      "type": "n8n-nodes-base.form",
+      "typeVersion": 2.4,
+      "position": [
+        40,
+        210
+      ],
+      "parameters": {
+        "operation": "completion",
+        "respondWith": "text",
+        "completionTitle": "Ответ помощника",
+        "completionMessage": "={{ (() => {\n  const reply = $('Обработать вопрос из формы').first().json.body || {};\n  const escape = value => String(value ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/\"/g, '&quot;').replace(/'/g, '&#39;');\n  const origins = {\n    help: reply.answer_kind === 'instruction'\n      ? 'Инструкция из таблицы диагностики EMstudio'\n      : (reply.model_used ? 'Ответ локальной модели по справке' : 'Выдержка из локальной справки'),\n    demo: 'Учебная запись проекта demo',\n    abstain: 'Недостаточно данных для ответа'\n  };\n  const lines = [\n    origins[reply.mode] || 'Ошибка обработки вопроса',\n    escape(reply.answer || reply.error || 'Помощник временно недоступен. Повторите запрос позже.')\n  ];\n  if (reply.notice) lines.push(escape(reply.notice));\n  if (reply.retrieval?.mode === 'hybrid') {\n    lines.push('Поиск по словам и смыслу.');\n  } else if (reply.retrieval?.mode === 'lexical') {\n    const status = reply.retrieval.semantic_status;\n    if (status === 'indexing') lines.push('Поиск по словам. Индекс для поиска по смыслу готовится.');\n    else if (status === 'unavailable') lines.push('Поиск по словам. Поиск по смыслу временно недоступен.');\n    else lines.push('Поиск по словам.');\n  }\n  const sources = Array.isArray(reply.sources) ? reply.sources : [];\n  if (sources.length) lines.push('Источники');\n  for (const source of sources) {\n    const title = escape(source.title || 'Раздел справки');\n    const anchor = source.local_anchor;\n    const link = typeof anchor === 'string' && /^[a-z0-9-]+$/.test(anchor)\n      ? '<a href=\"/static/emstudio-guide.html#' + anchor + '\">' + title + '</a>'\n      : title;\n    lines.push(reply.answer_kind === 'instruction' ? link : link + '\\n' + escape(source.quote || ''));\n  }\n  lines.push('<a href=\"/form/emstudio-ask\">Задать ещё один вопрос</a>');\n  return lines.join('\\n\\n');\n})() }}",
+        "options": {}
+      },
+      "webhookId": "a3a330ea-533d-4976-9f48-1161ca8e712e",
+      "notes": "Показывает происхождение ответа, режим поиска, цитаты и ссылки на разделы локальной справки. Текст и названия экранируются перед выводом."
+    },
+    {
+      "id": "395b34c6-c3df-484f-af5c-8cae40c7c483",
+      "name": "Проверить вручную",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -840,
+        480
+      ],
+      "parameters": {},
+      "notes": "Проверка из редактора выполняет тот же общий workflow с примером запроса."
+    },
+    {
+      "id": "2ef49e99-125e-491e-ad34-e635f5e3438d",
+      "name": "Пример вопроса",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -570,
+        480
+      ],
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "{\n  \"question\": \"Почему кнопка «Рассчитать» недоступна?\"\n}",
+        "options": {}
+      },
+      "notes": "Измените пример вопроса или добавьте поле project со значением demo."
+    },
+    {
+      "id": "c8beea24-83a7-4fa4-a0ff-b447d46f35fb",
+      "name": "Проверить пример",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.4,
+      "position": [
+        -300,
+        480
+      ],
+      "parameters": {
+        "source": "database",
+        "workflowId": {
+          "__rl": true,
+          "value": "emstudioCore1",
+          "mode": "id",
+          "cachedResultName": "EMStudio • Логика помощника"
+        },
+        "mode": "each",
+        "options": {
+          "waitForSubWorkflow": true
+        }
+      },
+      "notes": "Передаёт один вопрос в «EMStudio • Логика помощника» и ждёт итоговый HTTP-статус и тело ответа.",
+      "onError": "continueRegularOutput"
+    }
+  ],
+  "connections": {
+    "Вопрос из САПР": {
+      "main": [
+        [
+          {
+            "node": "Прочитать JSON запроса",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Прочитать JSON запроса": {
+      "main": [
+        [
+          {
+            "node": "Обработать запрос САПР",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Обработать запрос САПР": {
+      "main": [
+        [
+          {
+            "node": "Вернуть ответ помощника",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Форма вопроса": {
+      "main": [
+        [
+          {
+            "node": "Прочитать поля формы",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Прочитать поля формы": {
+      "main": [
+        [
+          {
+            "node": "Обработать вопрос из формы",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Обработать вопрос из формы": {
+      "main": [
+        [
+          {
+            "node": "Ответ в форме",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Проверить вручную": {
+      "main": [
+        [
+          {
+            "node": "Пример вопроса",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Пример вопроса": {
+      "main": [
+        [
+          {
+            "node": "Проверить пример",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "active": false,
+  "versionId": "b0b84261-e2f0-4a9d-9f0d-1b4739359192",
+  "tags": []
+}

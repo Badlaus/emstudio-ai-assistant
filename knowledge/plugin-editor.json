@@ -1,0 +1,20 @@
+{
+  "title": "SDK - работа со своим экземпляром редактора",
+  "topic": "plugin-editor",
+  "url": "https://emstudio.online/",
+  "export_date": "2026-11-27",
+  "sections": [
+    {
+      "title": "SDK - работа со своим экземпляром редактора",
+      "text": "Добавьте разрешения editors и storage в plugin.json и подключите ui/mom3d-plugin.js из SDK 0.4.0 первым скриптом окна. Пример ниже открывает 2D-сцену, создаёт независимую копию и сохраняет её документ.\n\nconst api = window.mom3d;\nconst caps = await api.call(\"editors.capabilities\");\nif (!caps.kinds.some(item => item.kind === \"geometry2d\")) {\n  throw new Error(\"geometry2d is unavailable\");\n}\nconst editor = await api.call(\"editors.create\", {\n  kind: \"geometry2d\",\n  title: \"My scene\",\n  document: {\n    format: \"mom3d.geometry2d/1\",\n    unit: \"mm\",\n    objects: [{\n      name: \"Body\",\n      geometry: { type: \"circle\", cu: 0, cv: 0, r: 5 },\n      properties: { refractive_index: 1.5 }\n    }]\n  }\n});\nconst copy = await api.call(\"editors.clone\", {\n  session: editor.session, title: \"My variant\"\n});\nawait api.call(\"editors.focus\", { session: copy.session });\nconst saved = await api.call(\"editors.snapshot\", { session: copy.session });\nconst data = await api.call(\"storage.get\");\nawait api.call(\"storage.set\", { data: { ...data, scene: saved.document } });\n\nКод выполняется внутри async-функции окна плагина. Обрабатывайте отказ разрешения и ошибки вызовов. Для восстановления прочитайте storage.get и передайте поле scene полученного объекта в editors.create. Для программного изменения получите свежий snapshot и вызовите editors.replace с session, expected_revision и полным document. При conflict перечитайте состояние и согласуйте изменение с текущим документом.",
+      "url": "https://emstudio.online/",
+      "local_anchor": "plugin-editor-1"
+    },
+    {
+      "title": "SDK - работа со своим экземпляром редактора / Свои объекты и физика",
+      "text": "1. Передайте extensions.types и extensions.tools в editors.create. Тип задаёт ID с версией, подпись, режим изменения геометрии и поля инспектора. Объект хранит этот ID в type, физические данные в properties, а отображаемую форму в geometry.\n2. Подпишитесь на editors.action до открытия редактора. При размещении инструментом или применении инспектора получите свежий snapshot, проверьте revision, вычислите новый документ и ответьте editors.resolve с session, request и document. При ошибке ответьте через error.\n3. При editors.changed пересчитайте свою физику по текущим геометрии и свойствам. Передайте линии, полилинии, окружности и текст в editors.render с expected_revision и возрастающим sequence. Масштаб и перенос вида обработает редактор.\n4. Перед закрытием сохраните документ. При восстановлении снова передайте конфигурацию extensions в editors.create. Она нужна, чтобы вернуть инструменты и поля инспектора.\n\nПолный работающий вариант этих обработчиков - пример с линзой и источником. Контракты, лимиты и ошибки описаны в docs/05-editors.md внутри SDK. Доступен адаптер geometry2d. Каждый экземпляр принадлежит открывшему его окну плагина, закрытие окна освобождает его экземпляры.\n\nПлагин взаимодействует со Studio через SDK/API. Серверная реализация редактора находится в закрытом репозитории. Код UI, который сервер доставляет браузеру, доступен в браузере.",
+      "url": "https://emstudio.online/",
+      "local_anchor": "plugin-editor-2"
+    }
+  ]
+}
