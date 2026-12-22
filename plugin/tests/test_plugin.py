@@ -82,6 +82,31 @@ class ManifestTests(unittest.TestCase):
             result = subprocess.run(["node", "--check", str(path)], capture_output=True, text=True)
             self.assertEqual(result.returncode, 0, result.stderr)
 
+    def test_build_packages(self):
+        import tempfile
+        import zipfile
+        with tempfile.TemporaryDirectory() as temporary:
+            result = subprocess.run(
+                ["python3", "-B", str(HERE.parent / "build.py"), "--out-dir", temporary],
+                capture_output=True, text=True
+            )
+            self.assertEqual(result.returncode, 0, result.stderr)
+            archives = sorted(Path(temporary).glob("*.zip"))
+            self.assertEqual(len(archives), 2)
+            ids = {}
+            for archive in archives:
+                self.assertLess(archive.stat().st_size, 8 * 1024 * 1024)
+                with zipfile.ZipFile(archive) as package:
+                    names = package.namelist()
+                    manifest_name = next(name for name in names if name.endswith("/plugin.json"))
+                    manifest = json.loads(package.read(manifest_name).decode("utf-8"))
+                    ids[archive.name] = manifest["id"]
+                    self.assertTrue(any(name.endswith("/ui/mom3d-plugin.js") for name in names))
+                    self.assertTrue(any(name.endswith("/ui/app.js") for name in names))
+                    self.assertTrue(any(name.endswith("/README.md") for name in names))
+            self.assertEqual(ids["emstudio-ai-assistant-v0_2_0.zip"], "emstudio.ai-assistant")
+            self.assertEqual(ids["emstudio-ai-assistant-personal-v0_2_0.zip"], "bvs.ai-assistant")
+
     def test_ui_behaviour(self):
         result = subprocess.run(
             ["node", str(HERE / "test_ui.cjs")], capture_output=True, text=True
