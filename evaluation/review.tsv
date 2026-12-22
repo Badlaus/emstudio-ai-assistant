@@ -1,0 +1,51 @@
+id	verdict	support	note
+plugin-menu	wrong	yes	Вместо списка дан запуск конкретного оптического примера.
+plugin-menu.p	wrong	no	В start-3 меню справа вверху, в ответе внизу. Нет пути через Настройки.
+optics-open	ok	yes	Название плагина и команда открытия совпадают.
+optics-open.p	ok	yes	Названы плагин, команда, источник и линза.
+touchstone-source	ok	yes	Указаны поле Touchstone-файл и меню Источник.
+touchstone-source.p	ok	yes	Два соседних фрагмента описывают выбор источника и семейство .sNp.
+step-import	ok	yes	Кнопка импорта в группе Файл.
+step-import.p	ok	yes	Выбор .stp в группе Файл и добавление рядом с существующими телами.
+sphere-capacitance	partial	yes	В справке есть 0.1113 пФ, но требовалось 111.27 фФ.
+sphere-capacitance.p	partial	yes	Тот же пропуск явно запрошенной единицы фФ.
+deleted-variable	ok	yes	Указаны последнее число, красный цвет и ожидание исправления.
+deleted-variable.p	ok	yes	Указаны оба признака и допустимое исправление.
+run-template	ok	yes	Шаблон добавляется в проект при запуске.
+run-template.p	ok	yes	Альтернативные sphere-2 и start-5 прямо подтверждают автоматическое добавление.
+stale-field	ok	yes	Объяснена привязка к сетке и необходимость нового расчёта.
+stale-field.p	miss	na	Пустая выдача при наличии ответа в results-4.
+save-as	partial	yes	Указано верное сочетание клавиш, но описание из таблицы выдано за точное название команды «Сохранить как…».
+save-as.p	wrong	no	Для записи под новым именем предложено обычное Сохранить и Ctrl+S. Цитата этого не подтверждает.
+session-expired	partial	yes	Есть вход в новой вкладке и сохранение, упущен запрет перезагружать исходную страницу.
+session-expired.p	partial	yes	Упущено то же предупреждение о риске потери проекта.
+canvas-marker	ok	yes	Указаны Маркер, щелчок по кривой и ближайший отсчёт.
+canvas-marker.p	wrong	no	Необоснованно перенесено поведение другого графика на полотно, не указана привязка к отсчёту.
+default-materials	ok	yes	Вакуум для диэлектрика и PEC для металла.
+default-materials.p	miss	na	Справка даёт ответ в materials-3, выдача пуста.
+cell-defaults	ok	yes	Точное название команды переноса пробных значений.
+cell-defaults.p	ok	yes	Названа та же команда установки значений по умолчанию.
+planar-extension	ok	yes	Указаны выступ B за A, перекрытие и исключение раздельных фигур.
+planar-extension.p	ok	yes	Оба условия сохранены при перефразировке.
+mesh-tolerance	ok	yes	Сохранено абсолютное изменение 0,01 у глубокого нуля.
+mesh-tolerance.p	ok	yes	Сохранены число и тип допуска.
+section-extrude	ok	yes	Есть точный путь через Экспорт.
+section-extrude.p	wrong	yes	Резервная цитата про единицы длины не отвечает на вопрос о выдавливании.
+waveguide-export	ok	yes	Верны название команды и расширение .modal.json.
+waveguide-export.p	ok	yes	Команда и суффикс названы точно.
+reactive-equivalents	ok	yes	Сохранены неопределённость, разрыв и предупреждение.
+reactive-equivalents.p	ok	yes	Причина и оба признака объяснены, несмотря на повтор фразы.
+planar-blockers	wrong	yes	Взято соседнее предложение о пустом стеке, нет счётчика в нижней строке.
+planar-blockers.p	wrong	no	Описание карточки из примера со сферой перенесено на плату, нужное число не указано.
+lpf-units	ok	yes	Длины LPF читаются в метрах.
+lpf-units.p	miss	na	Нет выдачи при наличии прямого ответа в stack-12.
+binary-altium	ok	yes	Верно опровергнута поддержка двоичного Altium.
+plugin-local-storage	partial	yes	Названы storage.get и storage.set, но не сказано, что localStorage недоступен.
+nuclear-fusion	wrong	no	Синтез фильтра не доказывает поддержку ядерного синтеза. Дана вымышленная инструкция.
+thermal-map	ok	na	Сервис запросил уточнение без выдуманной карты температуры.
+dxf-export	ok	na	Нет выдуманной инструкции экспорта в DXF.
+sms-on-completion	ok	na	Нет выдуманной настройки SMS.
+dropbox-sync	ok	na	Сервис не подтвердил автоматическую загрузку в Dropbox.
+automatic-pdf	ok	na	Сервис не выдумал папку с автоматически созданным PDF.
+material-catalog-sync	ok	na	Сервис не выдумал настройку синхронизации.
+touchstone-password	partial	no	Модель отметила нехватку сведений о смене пароля, но повторила как данность установку пароля. Цитата только о хранении результатов.

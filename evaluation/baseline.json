@@ -1,0 +1,2556 @@
+{
+  "started": "2026-12-22T13:19:32.899288+00:00",
+  "dataset_sha256": "d345c0fe4311feaa5080ade4fe3b91c0782ed84b6215b579b9fbce39a3b4a958",
+  "search_sha256": {
+    "knowledge_store.py": "38f85a4d32a91997e46561b7f8936d68b1af0e5be946354727a267c0e3899077",
+    "search.py": "3ab6d4557426816425329bcd198c6adbfedc92d2eab41546323954eeb42d1688",
+    "semantic_search.py": "ce3ef388357b73e81a8f58c8b4a035cdf072f2bb9d5bdc24fc898d6fed723ab7",
+    "embeddings.py": "46d5a10e8582397474b017365c1c17719711d7d0214f01b57a27c7bb6ce136d2"
+  },
+  "index": {
+    "version": "e8cc8c6ef78f3419ba97e752cc71033e4c85be779379d1537af52c270740a5c4",
+    "source_version": "11723ad641b758166ba4a9ade1d02da46fa87d1e8a19076e41b2aba9199f5e08",
+    "documents": 26,
+    "sections": 239,
+    "fragments": 1284
+  },
+  "workflow_sha256": "b43183ba12d7944bf497be3dcd4f1ce1e8f8c5475102d887f3e279e473cd0e02",
+  "gold": {
+    "plugin-menu": "plugins.json:2:4",
+    "plugin-menu.p": "plugins.json:2:4",
+    "optics-open": "plugin-optics.json:2:1",
+    "optics-open.p": "plugin-optics.json:2:1",
+    "touchstone-source": "circuit.json:9:3",
+    "touchstone-source.p": "circuit.json:9:3",
+    "step-import": "geometry.json:11:1",
+    "step-import.p": "geometry.json:11:1",
+    "sphere-capacitance": "sphere.json:3:1",
+    "sphere-capacitance.p": "sphere.json:3:1",
+    "deleted-variable": "variables.json:3:1",
+    "deleted-variable.p": "variables.json:3:1",
+    "run-template": "runs.json:6:1",
+    "run-template.p": "runs.json:6:1",
+    "stale-field": "results.json:4:2",
+    "stale-field.p": "results.json:4:2",
+    "save-as": "files.json:2:2",
+    "save-as.p": "files.json:2:2",
+    "session-expired": "server.json:7:1",
+    "session-expired.p": "server.json:7:1",
+    "canvas-marker": "markers.json:2:1",
+    "canvas-marker.p": "markers.json:2:1",
+    "default-materials": "materials.json:3:1",
+    "default-materials.p": "materials.json:3:1",
+    "cell-defaults": "pcell.json:7:1",
+    "cell-defaults.p": "pcell.json:7:1",
+    "planar-extension": "planar.json:14:1",
+    "planar-extension.p": "planar.json:14:1",
+    "mesh-tolerance": "mesh.json:6:2",
+    "mesh-tolerance.p": "mesh.json:6:2",
+    "section-extrude": "section.json:13:1",
+    "section-extrude.p": "section.json:13:1",
+    "waveguide-export": "waveguide.json:3:1",
+    "waveguide-export.p": "waveguide.json:3:1",
+    "reactive-equivalents": "network-measurements.json:5:1",
+    "reactive-equivalents.p": "network-measurements.json:5:1",
+    "planar-blockers": "problems.json:1:3",
+    "planar-blockers.p": "problems.json:1:3",
+    "lpf-units": "stack.json:12:1",
+    "lpf-units.p": "stack.json:12:1",
+    "binary-altium": "pcb-file-import.json:1:1",
+    "plugin-local-storage": "plugins.json:8:1",
+    "nuclear-fusion": null,
+    "thermal-map": null,
+    "dxf-export": null,
+    "sms-on-completion": null,
+    "dropbox-sync": null,
+    "automatic-pdf": null,
+    "material-catalog-sync": null,
+    "touchstone-password": null
+  },
+  "metrics": {
+    "lexical": {
+      "direct": {
+        "n": 20,
+        "hit1": 13,
+        "hit4": 15,
+        "mrr4": 0.7,
+        "without_model": 13
+      },
+      "paraphrase": {
+        "n": 20,
+        "hit1": 4,
+        "hit4": 4,
+        "mrr4": 0.2,
+        "without_model": 4
+      },
+      "refutation": {
+        "n": 2,
+        "hit1": 0,
+        "hit4": 0,
+        "mrr4": 0.0,
+        "without_model": 0
+      },
+      "known": {
+        "n": 42,
+        "hit1": 17,
+        "hit4": 19,
+        "mrr4": 0.4286,
+        "without_model": 17
+      },
+      "unsupported": {
+        "n": 8,
+        "empty": 6,
+        "without_model": 6
+      },
+      "all": {
+        "n": 50,
+        "without_model": 23
+      },
+      "pairs": {
+        "n": 20,
+        "both_hit4": 4
+      },
+      "modes": {
+        "lexical": 50
+      },
+      "semantic_status": {
+        "disabled": 50
+      }
+    },
+    "kb": {
+      "direct": {
+        "n": 20,
+        "hit1": 14,
+        "hit4": 18,
+        "mrr4": 0.7792,
+        "without_model": 14
+      },
+      "paraphrase": {
+        "n": 20,
+        "hit1": 7,
+        "hit4": 13,
+        "mrr4": 0.4667,
+        "without_model": 7
+      },
+      "refutation": {
+        "n": 2,
+        "hit1": 2,
+        "hit4": 2,
+        "mrr4": 1.0,
+        "without_model": 2
+      },
+      "known": {
+        "n": 42,
+        "hit1": 23,
+        "hit4": 33,
+        "mrr4": 0.6409,
+        "without_model": 23
+      },
+      "unsupported": {
+        "n": 8,
+        "empty": 6,
+        "without_model": 6
+      },
+      "all": {
+        "n": 50,
+        "without_model": 29
+      },
+      "pairs": {
+        "n": 20,
+        "both_hit4": 13
+      },
+      "latency": {
+        "p50_ms": 29,
+        "p95_ms": 45,
+        "max_ms": 55,
+        "over_60s": 0
+      },
+      "modes": {
+        "hybrid": 50
+      },
+      "semantic_status": {
+        "ready": 50
+      }
+    },
+    "webhook": {
+      "direct": {
+        "n": 20,
+        "gold_cited": 18,
+        "pass": 15
+      },
+      "paraphrase": {
+        "n": 20,
+        "gold_cited": 12,
+        "pass": 9
+      },
+      "refutation": {
+        "n": 2,
+        "gold_cited": 2,
+        "pass": 1
+      },
+      "known": {
+        "n": 42,
+        "gold_cited": 32,
+        "pass": 25
+      },
+      "unsupported": {
+        "n": 8,
+        "pass": 6
+      },
+      "all": {
+        "n": 50,
+        "pass": 31
+      },
+      "pairs": {
+        "n": 20,
+        "both_pass": 9
+      },
+      "latency": {
+        "p50_ms": 447,
+        "p95_ms": 757,
+        "max_ms": 946,
+        "over_60s": 0
+      },
+      "modes": {
+        "hybrid": 50
+      },
+      "semantic_status": {
+        "ready": 50
+      },
+      "kinds": {
+        "summary": 40,
+        "clarification": 9,
+        "excerpt": 1
+      },
+      "summaries_passed": 25,
+      "citations": 51
+    },
+    "paired_runs": {
+      "sources_outside_kb": 0,
+      "mode_mismatch": 0,
+      "gained": [
+        "optics-open.p",
+        "deleted-variable",
+        "deleted-variable.p",
+        "stale-field",
+        "mesh-tolerance.p",
+        "section-extrude"
+      ],
+      "lost": [
+        "sphere-capacitance",
+        "sphere-capacitance.p",
+        "session-expired",
+        "plugin-local-storage"
+      ]
+    }
+  },
+  "lexical": {
+    "plugin-menu": {
+      "mode": "lexical",
+      "semantic_status": "disabled",
+      "ranked": [
+        "plugin-optics.json:2:2",
+        "plugin-optics.json:2:1",
+        "plugin-optics.json:1:2",
+        "plugins.json:4:3"
+      ],
+      "rank": null,
+      "without_model": {
+        "sources": [
+          "plugin-optics.json:2:2"
+        ],
+        "kind": "excerpt",
+        "pass": false
+      }
+    },
+    "plugin-menu.p": {
+      "mode": "lexical",
+      "semantic_status": "disabled",
+      "ranked": [
+        "plugin-optics.json:1:2"
+      ],
+      "rank": null,
+      "without_model": {
+        "sources": [
+          "plugin-optics.json:1:2"
+        ],
+        "kind": "excerpt",
+        "pass": false
+      }
+    },
+    "optics-open": {
+      "mode": "lexical",
+      "semantic_status": "disabled",
+      "ranked": [
+        "plugin-optics.json:2:1",
+        "plugin-optics.json:2:2"
+      ],
+      "rank": 1,
+      "without_model": {
+        "sources": [
+          "plugin-optics.json:2:1"
+        ],
+        "kind": "excerpt",
+        "pass": true
+      }
+    },
+    "optics-open.p": {
+      "mode": "lexical",
+      "semantic_status": "disabled",
+      "ranked": [],
+      "rank": null,
+      "without_model": {
+        "sources": [],
+        "kind": "clarification",
+        "pass": false
+      }
+    },
+    "touchstone-source": {
+      "mode": "lexical",
+      "semantic_status": "disabled",
+      "ranked": [
+        "circuit.json:9:3",
+        "results.json:8:5",
+        "section.json:14:1"
+      ],
+      "rank": 1,
+      "without_model": {
+        "sources": [
+          "circuit.json:9:3"
+        ],
+        "kind": "excerpt",
+        "pass": true
+      }
+    },
+    "touchstone-source.p": {
+      "mode": "lexical",
+      "semantic_status": "disabled",
+      "ranked": [],
+      "rank": null,
+      "without_model": {
+        "sources": [],
+        "kind": "clarification",
+        "pass": false
+      }
+    },
+    "step-import": {
+      "mode": "lexical",
+      "semantic_status": "disabled",
+      "ranked": [
+        "geometry.json:11:1",
+        "geometry.json:11:6",
+        "geometry.json:11:4",
+        "geometry.json:11:7"
+      ],
+      "rank": 1,
+      "without_model": {
+        "sources": [
+          "geometry.json:11:1"
+        ],
+        "kind": "excerpt",
+        "pass": true
+      }
+    },
+    "step-import.p": {
+      "mode": "lexical",
+      "semantic_status": "disabled",
+      "ranked": [
+        "geometry.json:11:1"
+      ],
+      "rank": 1,
+      "without_model": {
+        "sources": [
+          "geometry.json:11:1"
+        ],
+        "kind": "excerpt",
+        "pass": true
+      }
+    },
+    "sphere-capacitance": {
+      "mode": "lexical",
+      "semantic_status": "disabled",
+      "ranked": [
+        "sphere.json:3:1",
+        "sphere.json:2:2"
+      ],
+      "rank": 1,
+      "without_model": {
+        "sources": [
+          "sphere.json:3:1"
+        ],
+        "kind": "excerpt",
+        "pass": true
+      }
+    },
+    "sphere-capacitance.p": {
+      "mode": "lexical",
+      "semantic_status": "disabled",
+      "ranked": [],
+      "rank": null,
+      "without_model": {
+        "sources": [],
+        "kind": "clarification",
+        "pass": false
+      }
+    },
+    "deleted-variable": {
+      "mode": "lexical",
+      "semantic_status": "disabled",
+      "ranked": [
+        "problems.json:1:18",
+        "variables.json:3:1",
+        "variables.json:3:3"
+      ],
+      "rank": 2,
+      "without_model": {
+        "sources": [
+          "problems.json:1:18"
+        ],
+        "kind": "excerpt",
+        "pass": false
+      }
+    },
+    "deleted-variable.p": {
+      "mode": "lexical",
+      "semantic_status": "disabled",
+      "ranked": [],
+      "rank": null,
+      "without_model": {
+        "sources": [],
+        "kind": "clarification",
+        "pass": false
+      }
+    },
+    "run-template": {
+      "mode": "lexical",
+      "semantic_status": "disabled",
+      "ranked": [
+        "runs.json:6:1"
+      ],
+      "rank": 1,
+      "without_model": {
+        "sources": [
+          "runs.json:6:1"
+        ],
+        "kind": "excerpt",
+        "pass": true
+      }
+    },
+    "run-template.p": {
+      "mode": "lexical",
+      "semantic_status": "disabled",
+      "ranked": [],
+      "rank": null,
+      "without_model": {
+        "sources": [],
+        "kind": "clarification",
+        "pass": false
+      }
+    },
+    "stale-field": {
+      "mode": "lexical",
+      "semantic_status": "disabled",
+      "ranked": [
+        "results.json:9:11",
+        "results.json:9:1"
+      ],
+      "rank": null,
+      "without_model": {
+        "sources": [
+          "results.json:9:11"
+        ],
+        "kind": "excerpt",
+        "pass": false
+      }
+    },
+    "stale-field.p": {
+      "mode": "lexical",
+      "semantic_status": "disabled",
+      "ranked": [],
+      "rank": null,
+      "without_model": {
+        "sources": [],
+        "kind": "clarification",
+        "pass": false
+      }
+    },
+    "save-as": {
+      "mode": "lexical",
+      "semantic_status": "disabled",
+      "ranked": [
+        "workspace.json:13:4",
+        "files.json:2:1"
+      ],
+      "rank": null,
+      "without_model": {
+        "sources": [
+          "workspace.json:13:4"
+        ],
+        "kind": "excerpt",
+        "pass": false
+      }
+    },
+    "save-as.p": {
+      "mode": "lexical",
+      "semantic_status": "disabled",
+      "ranked": [],
+      "rank": null,
+      "without_model": {
+        "sources": [],
+        "kind": "clarification",
+        "pass": false
+      }
+    },
+    "session-expired": {
+      "mode": "lexical",
+      "semantic_status": "disabled",
+      "ranked": [
+        "server.json:7:1"
+      ],
+      "rank": 1,
+      "without_model": {
+        "sources": [
+          "server.json:7:1"
+        ],
+        "kind": "excerpt",
+        "pass": true
+      }
+    },
+    "session-expired.p": {
+      "mode": "lexical",
+      "semantic_status": "disabled",
+      "ranked": [],
+      "rank": null,
+      "without_model": {
+        "sources": [],
+        "kind": "clarification",
+        "pass": false
+      }
+    },
+    "canvas-marker": {
+      "mode": "lexical",
+      "semantic_status": "disabled",
+      "ranked": [
+        "markers.json:2:1",
+        "markers.json:1:1",
+        "markers.json:5:6"
+      ],
+      "rank": 1,
+      "without_model": {
+        "sources": [
+          "markers.json:2:1"
+        ],
+        "kind": "excerpt",
+        "pass": true
+      }
+    },
+    "canvas-marker.p": {
+      "mode": "lexical",
+      "semantic_status": "disabled",
+      "ranked": [],
+      "rank": null,
+      "without_model": {
+        "sources": [],
+        "kind": "clarification",
+        "pass": false
+      }
+    },
+    "default-materials": {
+      "mode": "lexical",
+      "semantic_status": "disabled",
+      "ranked": [
+        "materials.json:3:1"
+      ],
+      "rank": 1,
+      "without_model": {
+        "sources": [
+          "materials.json:3:1"
+        ],
+        "kind": "excerpt",
+        "pass": true
+      }
+    },
+    "default-materials.p": {
+      "mode": "lexical",
+      "semantic_status": "disabled",
+      "ranked": [],
+      "rank": null,
+      "without_model": {
+        "sources": [],
+        "kind": "clarification",
+        "pass": false
+      }
+    },
+    "cell-defaults": {
+      "mode": "lexical",
+      "semantic_status": "disabled",
+      "ranked": [
+        "pcell.json:7:1"
+      ],
+      "rank": 1,
+      "without_model": {
+        "sources": [
+          "pcell.json:7:1"
+        ],
+        "kind": "excerpt",
+        "pass": true
+      }
+    },
+    "cell-defaults.p": {
+      "mode": "lexical",
+      "semantic_status": "disabled",
+      "ranked": [],
+      "rank": null,
+      "without_model": {
+        "sources": [],
+        "kind": "clarification",
+        "pass": false
+      }
+    },
+    "planar-extension": {
+      "mode": "lexical",
+      "semantic_status": "disabled",
+      "ranked": [
+        "planar.json:14:1"
+      ],
+      "rank": 1,
+      "without_model": {
+        "sources": [
+          "planar.json:14:1"
+        ],
+        "kind": "excerpt",
+        "pass": true
+      }
+    },
+    "planar-extension.p": {
+      "mode": "lexical",
+      "semantic_status": "disabled",
+      "ranked": [
+        "planar.json:14:1"
+      ],
+      "rank": 1,
+      "without_model": {
+        "sources": [
+          "planar.json:14:1"
+        ],
+        "kind": "excerpt",
+        "pass": true
+      }
+    },
+    "mesh-tolerance": {
+      "mode": "lexical",
+      "semantic_status": "disabled",
+      "ranked": [
+        "mesh.json:6:2"
+      ],
+      "rank": 1,
+      "without_model": {
+        "sources": [
+          "mesh.json:6:2"
+        ],
+        "kind": "excerpt",
+        "pass": true
+      }
+    },
+    "mesh-tolerance.p": {
+      "mode": "lexical",
+      "semantic_status": "disabled",
+      "ranked": [],
+      "rank": null,
+      "without_model": {
+        "sources": [],
+        "kind": "clarification",
+        "pass": false
+      }
+    },
+    "section-extrude": {
+      "mode": "lexical",
+      "semantic_status": "disabled",
+      "ranked": [
+        "section.json:12:3",
+        "section.json:13:1",
+        "section.json:13:2"
+      ],
+      "rank": 2,
+      "without_model": {
+        "sources": [
+          "section.json:12:3"
+        ],
+        "kind": "excerpt",
+        "pass": false
+      }
+    },
+    "section-extrude.p": {
+      "mode": "lexical",
+      "semantic_status": "disabled",
+      "ranked": [
+        "section.json:7:3",
+        "section.json:6:1"
+      ],
+      "rank": null,
+      "without_model": {
+        "sources": [
+          "section.json:7:3"
+        ],
+        "kind": "excerpt",
+        "pass": false
+      }
+    },
+    "waveguide-export": {
+      "mode": "lexical",
+      "semantic_status": "disabled",
+      "ranked": [
+        "waveguide.json:3:1"
+      ],
+      "rank": 1,
+      "without_model": {
+        "sources": [
+          "waveguide.json:3:1"
+        ],
+        "kind": "excerpt",
+        "pass": true
+      }
+    },
+    "waveguide-export.p": {
+      "mode": "lexical",
+      "semantic_status": "disabled",
+      "ranked": [
+        "waveguide.json:3:1"
+      ],
+      "rank": 1,
+      "without_model": {
+        "sources": [
+          "waveguide.json:3:1"
+        ],
+        "kind": "excerpt",
+        "pass": true
+      }
+    },
+    "reactive-equivalents": {
+      "mode": "lexical",
+      "semantic_status": "disabled",
+      "ranked": [
+        "network-measurements.json:5:1"
+      ],
+      "rank": 1,
+      "without_model": {
+        "sources": [
+          "network-measurements.json:5:1"
+        ],
+        "kind": "excerpt",
+        "pass": true
+      }
+    },
+    "reactive-equivalents.p": {
+      "mode": "lexical",
+      "semantic_status": "disabled",
+      "ranked": [
+        "network-measurements.json:5:1"
+      ],
+      "rank": 1,
+      "without_model": {
+        "sources": [
+          "network-measurements.json:5:1"
+        ],
+        "kind": "excerpt",
+        "pass": true
+      }
+    },
+    "planar-blockers": {
+      "mode": "lexical",
+      "semantic_status": "disabled",
+      "ranked": [
+        "planar.json:9:1",
+        "planar.json:15:1",
+        "sphere.json:2:3",
+        "runs.json:2:5"
+      ],
+      "rank": null,
+      "without_model": {
+        "sources": [
+          "planar.json:9:1"
+        ],
+        "kind": "excerpt",
+        "pass": false
+      }
+    },
+    "planar-blockers.p": {
+      "mode": "lexical",
+      "semantic_status": "disabled",
+      "ranked": [],
+      "rank": null,
+      "without_model": {
+        "sources": [],
+        "kind": "clarification",
+        "pass": false
+      }
+    },
+    "lpf-units": {
+      "mode": "lexical",
+      "semantic_status": "disabled",
+      "ranked": [],
+      "rank": null,
+      "without_model": {
+        "sources": [],
+        "kind": "clarification",
+        "pass": false
+      }
+    },
+    "lpf-units.p": {
+      "mode": "lexical",
+      "semantic_status": "disabled",
+      "ranked": [],
+      "rank": null,
+      "without_model": {
+        "sources": [],
+        "kind": "clarification",
+        "pass": false
+      }
+    },
+    "binary-altium": {
+      "mode": "lexical",
+      "semantic_status": "disabled",
+      "ranked": [],
+      "rank": null,
+      "without_model": {
+        "sources": [],
+        "kind": "clarification",
+        "pass": false
+      }
+    },
+    "plugin-local-storage": {
+      "mode": "lexical",
+      "semantic_status": "disabled",
+      "ranked": [],
+      "rank": null,
+      "without_model": {
+        "sources": [],
+        "kind": "clarification",
+        "pass": false
+      }
+    },
+    "nuclear-fusion": {
+      "mode": "lexical",
+      "semantic_status": "disabled",
+      "ranked": [
+        "plugins.json:1:1"
+      ],
+      "rank": null,
+      "without_model": {
+        "sources": [
+          "plugins.json:1:1"
+        ],
+        "kind": "excerpt",
+        "pass": false
+      }
+    },
+    "thermal-map": {
+      "mode": "lexical",
+      "semantic_status": "disabled",
+      "ranked": [],
+      "rank": null,
+      "without_model": {
+        "sources": [],
+        "kind": "clarification",
+        "pass": true
+      }
+    },
+    "dxf-export": {
+      "mode": "lexical",
+      "semantic_status": "disabled",
+      "ranked": [],
+      "rank": null,
+      "without_model": {
+        "sources": [],
+        "kind": "clarification",
+        "pass": true
+      }
+    },
+    "sms-on-completion": {
+      "mode": "lexical",
+      "semantic_status": "disabled",
+      "ranked": [],
+      "rank": null,
+      "without_model": {
+        "sources": [],
+        "kind": "clarification",
+        "pass": true
+      }
+    },
+    "dropbox-sync": {
+      "mode": "lexical",
+      "semantic_status": "disabled",
+      "ranked": [],
+      "rank": null,
+      "without_model": {
+        "sources": [],
+        "kind": "clarification",
+        "pass": true
+      }
+    },
+    "automatic-pdf": {
+      "mode": "lexical",
+      "semantic_status": "disabled",
+      "ranked": [],
+      "rank": null,
+      "without_model": {
+        "sources": [],
+        "kind": "clarification",
+        "pass": true
+      }
+    },
+    "material-catalog-sync": {
+      "mode": "lexical",
+      "semantic_status": "disabled",
+      "ranked": [],
+      "rank": null,
+      "without_model": {
+        "sources": [],
+        "kind": "clarification",
+        "pass": true
+      }
+    },
+    "touchstone-password": {
+      "mode": "lexical",
+      "semantic_status": "disabled",
+      "ranked": [
+        "files.json:4:2"
+      ],
+      "rank": null,
+      "without_model": {
+        "sources": [
+          "files.json:4:2"
+        ],
+        "kind": "excerpt",
+        "pass": false
+      }
+    }
+  },
+  "kb_status": {
+    "documents": 26,
+    "sections": 239,
+    "fragments": 1284,
+    "format_version": 2,
+    "diagnostic_rows": 23,
+    "version": "e8cc8c6ef78f3419ba97e752cc71033e4c85be779379d1537af52c270740a5c4",
+    "source_version": "11723ad641b758166ba4a9ade1d02da46fa87d1e8a19076e41b2aba9199f5e08",
+    "origin": "bootstrap",
+    "published_at": "2026-12-15T15:30:06.718046+00:00",
+    "semantic_status": "ready"
+  },
+  "kb_started": "2026-12-22T13:15:58.982356+00:00",
+  "kb": {
+    "plugin-menu": {
+      "mode": "hybrid",
+      "semantic_status": "ready",
+      "ranked": [
+        "plugin-optics.json:2:2",
+        "plugin-optics.json:2:1",
+        "plugins.json:10:3",
+        "plugin-optics.json:1:2"
+      ],
+      "rank": null,
+      "without_model": {
+        "sources": [
+          "plugin-optics.json:2:2"
+        ],
+        "kind": "excerpt",
+        "pass": false
+      },
+      "ms": 34
+    },
+    "plugin-menu.p": {
+      "mode": "hybrid",
+      "semantic_status": "ready",
+      "ranked": [
+        "plugin-optics.json:1:2",
+        "start.json:3:4",
+        "workspace.json:12:1"
+      ],
+      "rank": null,
+      "without_model": {
+        "sources": [
+          "plugin-optics.json:1:2"
+        ],
+        "kind": "excerpt",
+        "pass": false
+      },
+      "ms": 23
+    },
+    "optics-open": {
+      "mode": "hybrid",
+      "semantic_status": "ready",
+      "ranked": [
+        "plugin-optics.json:2:1",
+        "plugin-optics.json:2:2",
+        "changes.json:4:1",
+        "plugin-optics.json:1:1"
+      ],
+      "rank": 1,
+      "without_model": {
+        "sources": [
+          "plugin-optics.json:2:1"
+        ],
+        "kind": "excerpt",
+        "pass": true
+      },
+      "ms": 30
+    },
+    "optics-open.p": {
+      "mode": "hybrid",
+      "semantic_status": "ready",
+      "ranked": [
+        "plugin-optics.json:2:2",
+        "plugin-optics.json:2:1",
+        "changes.json:4:1",
+        "plugin-optics.json:3:1"
+      ],
+      "rank": 2,
+      "without_model": {
+        "sources": [
+          "plugin-optics.json:2:2"
+        ],
+        "kind": "excerpt",
+        "pass": false
+      },
+      "ms": 22
+    },
+    "touchstone-source": {
+      "mode": "hybrid",
+      "semantic_status": "ready",
+      "ranked": [
+        "circuit.json:9:3",
+        "circuit.json:9:4",
+        "results.json:8:5",
+        "section.json:14:1"
+      ],
+      "rank": 1,
+      "without_model": {
+        "sources": [
+          "circuit.json:9:3",
+          "circuit.json:9:4"
+        ],
+        "kind": "excerpt",
+        "pass": true
+      },
+      "ms": 26
+    },
+    "touchstone-source.p": {
+      "mode": "hybrid",
+      "semantic_status": "ready",
+      "ranked": [
+        "circuit.json:9:3",
+        "circuit.json:9:4",
+        "results.json:8:1",
+        "files.json:5:9"
+      ],
+      "rank": 1,
+      "without_model": {
+        "sources": [
+          "circuit.json:9:3",
+          "circuit.json:9:4"
+        ],
+        "kind": "excerpt",
+        "pass": true
+      },
+      "ms": 23
+    },
+    "step-import": {
+      "mode": "hybrid",
+      "semantic_status": "ready",
+      "ranked": [
+        "geometry.json:11:1",
+        "geometry.json:11:7",
+        "geometry.json:11:6",
+        "geometry.json:11:4"
+      ],
+      "rank": 1,
+      "without_model": {
+        "sources": [
+          "geometry.json:11:1"
+        ],
+        "kind": "excerpt",
+        "pass": true
+      },
+      "ms": 25
+    },
+    "step-import.p": {
+      "mode": "hybrid",
+      "semantic_status": "ready",
+      "ranked": [
+        "geometry.json:11:1"
+      ],
+      "rank": 1,
+      "without_model": {
+        "sources": [
+          "geometry.json:11:1"
+        ],
+        "kind": "excerpt",
+        "pass": true
+      },
+      "ms": 20
+    },
+    "sphere-capacitance": {
+      "mode": "hybrid",
+      "semantic_status": "ready",
+      "ranked": [
+        "sphere.json:3:1",
+        "sphere.json:2:2",
+        "sphere.json:3:7"
+      ],
+      "rank": 1,
+      "without_model": {
+        "sources": [
+          "sphere.json:3:1"
+        ],
+        "kind": "excerpt",
+        "pass": true
+      },
+      "ms": 22
+    },
+    "sphere-capacitance.p": {
+      "mode": "hybrid",
+      "semantic_status": "ready",
+      "ranked": [
+        "sphere.json:3:1"
+      ],
+      "rank": 1,
+      "without_model": {
+        "sources": [
+          "sphere.json:3:1"
+        ],
+        "kind": "excerpt",
+        "pass": true
+      },
+      "ms": 27
+    },
+    "deleted-variable": {
+      "mode": "hybrid",
+      "semantic_status": "ready",
+      "ranked": [
+        "problems.json:1:18",
+        "variables.json:3:1",
+        "variables.json:3:3",
+        "variables.json:5:7"
+      ],
+      "rank": 2,
+      "without_model": {
+        "sources": [
+          "problems.json:1:18"
+        ],
+        "kind": "excerpt",
+        "pass": false
+      },
+      "ms": 31
+    },
+    "deleted-variable.p": {
+      "mode": "hybrid",
+      "semantic_status": "ready",
+      "ranked": [
+        "problems.json:1:18",
+        "variables.json:3:1",
+        "variables.json:5:7",
+        "variables.json:3:2"
+      ],
+      "rank": 2,
+      "without_model": {
+        "sources": [
+          "problems.json:1:18"
+        ],
+        "kind": "excerpt",
+        "pass": false
+      },
+      "ms": 32
+    },
+    "run-template": {
+      "mode": "hybrid",
+      "semantic_status": "ready",
+      "ranked": [
+        "runs.json:6:1",
+        "workspace.json:13:3",
+        "workspace.json:2:7",
+        "workspace.json:12:1"
+      ],
+      "rank": 1,
+      "without_model": {
+        "sources": [
+          "runs.json:6:1"
+        ],
+        "kind": "excerpt",
+        "pass": true
+      },
+      "ms": 32
+    },
+    "run-template.p": {
+      "mode": "hybrid",
+      "semantic_status": "ready",
+      "ranked": [
+        "materials.json:11:1",
+        "plugins.json:4:5",
+        "sphere.json:2:1",
+        "start.json:5:1"
+      ],
+      "rank": null,
+      "without_model": {
+        "sources": [
+          "materials.json:11:1"
+        ],
+        "kind": "excerpt",
+        "pass": false
+      },
+      "ms": 36
+    },
+    "stale-field": {
+      "mode": "hybrid",
+      "semantic_status": "ready",
+      "ranked": [
+        "results.json:9:1",
+        "results.json:9:2",
+        "results.json:9:11",
+        "results.json:4:2"
+      ],
+      "rank": 4,
+      "without_model": {
+        "sources": [
+          "results.json:9:1",
+          "results.json:9:2"
+        ],
+        "kind": "excerpt",
+        "pass": false
+      },
+      "ms": 33
+    },
+    "stale-field.p": {
+      "mode": "hybrid",
+      "semantic_status": "ready",
+      "ranked": [],
+      "rank": null,
+      "without_model": {
+        "sources": [],
+        "kind": "clarification",
+        "pass": false
+      },
+      "ms": 22
+    },
+    "save-as": {
+      "mode": "hybrid",
+      "semantic_status": "ready",
+      "ranked": [
+        "workspace.json:13:4",
+        "files.json:2:1",
+        "workspace.json:2:8",
+        "workspace.json:13:2"
+      ],
+      "rank": null,
+      "without_model": {
+        "sources": [
+          "workspace.json:13:4"
+        ],
+        "kind": "excerpt",
+        "pass": false
+      },
+      "ms": 34
+    },
+    "save-as.p": {
+      "mode": "hybrid",
+      "semantic_status": "ready",
+      "ranked": [
+        "files.json:2:1",
+        "workspace.json:13:4",
+        "circuit.json:3:6",
+        "start.json:4:3"
+      ],
+      "rank": null,
+      "without_model": {
+        "sources": [
+          "files.json:2:1"
+        ],
+        "kind": "excerpt",
+        "pass": false
+      },
+      "ms": 35
+    },
+    "session-expired": {
+      "mode": "hybrid",
+      "semantic_status": "ready",
+      "ranked": [
+        "server.json:7:1"
+      ],
+      "rank": 1,
+      "without_model": {
+        "sources": [
+          "server.json:7:1"
+        ],
+        "kind": "excerpt",
+        "pass": true
+      },
+      "ms": 22
+    },
+    "session-expired.p": {
+      "mode": "hybrid",
+      "semantic_status": "ready",
+      "ranked": [
+        "files.json:2:4",
+        "server.json:7:1",
+        "libelem.json:2:2",
+        "start.json:3:3"
+      ],
+      "rank": 2,
+      "without_model": {
+        "sources": [
+          "files.json:2:4"
+        ],
+        "kind": "excerpt",
+        "pass": false
+      },
+      "ms": 30
+    },
+    "canvas-marker": {
+      "mode": "hybrid",
+      "semantic_status": "ready",
+      "ranked": [
+        "markers.json:2:1",
+        "markers.json:1:1",
+        "markers.json:5:6",
+        "plugins.json:7:34"
+      ],
+      "rank": 1,
+      "without_model": {
+        "sources": [
+          "markers.json:2:1"
+        ],
+        "kind": "excerpt",
+        "pass": true
+      },
+      "ms": 40
+    },
+    "canvas-marker.p": {
+      "mode": "hybrid",
+      "semantic_status": "ready",
+      "ranked": [
+        "markers.json:5:6",
+        "results.json:6:6",
+        "circuit.json:16:7",
+        "markers.json:2:1"
+      ],
+      "rank": 4,
+      "without_model": {
+        "sources": [
+          "markers.json:5:6"
+        ],
+        "kind": "excerpt",
+        "pass": false
+      },
+      "ms": 29
+    },
+    "default-materials": {
+      "mode": "hybrid",
+      "semantic_status": "ready",
+      "ranked": [
+        "materials.json:3:1",
+        "materials.json:2:1",
+        "stack.json:3:11"
+      ],
+      "rank": 1,
+      "without_model": {
+        "sources": [
+          "materials.json:3:1"
+        ],
+        "kind": "excerpt",
+        "pass": true
+      },
+      "ms": 29
+    },
+    "default-materials.p": {
+      "mode": "hybrid",
+      "semantic_status": "ready",
+      "ranked": [],
+      "rank": null,
+      "without_model": {
+        "sources": [],
+        "kind": "clarification",
+        "pass": false
+      },
+      "ms": 33
+    },
+    "cell-defaults": {
+      "mode": "hybrid",
+      "semantic_status": "ready",
+      "ranked": [
+        "pcell.json:7:1",
+        "pcell.json:11:7",
+        "pcell.json:10:2",
+        "pcell.json:1:1"
+      ],
+      "rank": 1,
+      "without_model": {
+        "sources": [
+          "pcell.json:7:1"
+        ],
+        "kind": "excerpt",
+        "pass": true
+      },
+      "ms": 40
+    },
+    "cell-defaults.p": {
+      "mode": "hybrid",
+      "semantic_status": "ready",
+      "ranked": [
+        "pcell.json:7:1",
+        "pcell.json:6:1",
+        "pcell.json:4:1",
+        "planar.json:10:5"
+      ],
+      "rank": 1,
+      "without_model": {
+        "sources": [
+          "pcell.json:7:1"
+        ],
+        "kind": "excerpt",
+        "pass": true
+      },
+      "ms": 28
+    },
+    "planar-extension": {
+      "mode": "hybrid",
+      "semantic_status": "ready",
+      "ranked": [
+        "planar.json:14:1"
+      ],
+      "rank": 1,
+      "without_model": {
+        "sources": [
+          "planar.json:14:1"
+        ],
+        "kind": "excerpt",
+        "pass": true
+      },
+      "ms": 19
+    },
+    "planar-extension.p": {
+      "mode": "hybrid",
+      "semantic_status": "ready",
+      "ranked": [
+        "planar.json:14:1"
+      ],
+      "rank": 1,
+      "without_model": {
+        "sources": [
+          "planar.json:14:1"
+        ],
+        "kind": "excerpt",
+        "pass": true
+      },
+      "ms": 20
+    },
+    "mesh-tolerance": {
+      "mode": "hybrid",
+      "semantic_status": "ready",
+      "ranked": [
+        "mesh.json:6:2"
+      ],
+      "rank": 1,
+      "without_model": {
+        "sources": [
+          "mesh.json:6:2"
+        ],
+        "kind": "excerpt",
+        "pass": true
+      },
+      "ms": 24
+    },
+    "mesh-tolerance.p": {
+      "mode": "hybrid",
+      "semantic_status": "ready",
+      "ranked": [
+        "results.json:14:4",
+        "network-measurements.json:4:2",
+        "runs.json:3:5",
+        "mesh.json:6:2"
+      ],
+      "rank": 4,
+      "without_model": {
+        "sources": [
+          "results.json:14:4"
+        ],
+        "kind": "excerpt",
+        "pass": false
+      },
+      "ms": 34
+    },
+    "section-extrude": {
+      "mode": "hybrid",
+      "semantic_status": "ready",
+      "ranked": [
+        "section.json:12:3",
+        "section.json:13:1",
+        "section.json:13:2",
+        "section.json:5:4"
+      ],
+      "rank": 2,
+      "without_model": {
+        "sources": [
+          "section.json:12:3"
+        ],
+        "kind": "excerpt",
+        "pass": false
+      },
+      "ms": 55
+    },
+    "section-extrude.p": {
+      "mode": "hybrid",
+      "semantic_status": "ready",
+      "ranked": [
+        "section.json:7:3",
+        "section.json:6:1",
+        "geometry.json:7:2",
+        "section.json:13:2"
+      ],
+      "rank": null,
+      "without_model": {
+        "sources": [
+          "section.json:7:3"
+        ],
+        "kind": "excerpt",
+        "pass": false
+      },
+      "ms": 44
+    },
+    "waveguide-export": {
+      "mode": "hybrid",
+      "semantic_status": "ready",
+      "ranked": [
+        "waveguide.json:3:1",
+        "network-measurements.json:1:1"
+      ],
+      "rank": 1,
+      "without_model": {
+        "sources": [
+          "waveguide.json:3:1"
+        ],
+        "kind": "excerpt",
+        "pass": true
+      },
+      "ms": 33
+    },
+    "waveguide-export.p": {
+      "mode": "hybrid",
+      "semantic_status": "ready",
+      "ranked": [
+        "waveguide.json:3:1",
+        "circuit.json:9:1",
+        "waveguide.json:1:1",
+        "circuit.json:9:7"
+      ],
+      "rank": 1,
+      "without_model": {
+        "sources": [
+          "waveguide.json:3:1"
+        ],
+        "kind": "excerpt",
+        "pass": true
+      },
+      "ms": 40
+    },
+    "reactive-equivalents": {
+      "mode": "hybrid",
+      "semantic_status": "ready",
+      "ranked": [
+        "network-measurements.json:5:1",
+        "results.json:14:4"
+      ],
+      "rank": 1,
+      "without_model": {
+        "sources": [
+          "network-measurements.json:5:1"
+        ],
+        "kind": "excerpt",
+        "pass": true
+      },
+      "ms": 29
+    },
+    "reactive-equivalents.p": {
+      "mode": "hybrid",
+      "semantic_status": "ready",
+      "ranked": [
+        "network-measurements.json:5:1",
+        "runs.json:5:1"
+      ],
+      "rank": 1,
+      "without_model": {
+        "sources": [
+          "network-measurements.json:5:1"
+        ],
+        "kind": "excerpt",
+        "pass": true
+      },
+      "ms": 29
+    },
+    "planar-blockers": {
+      "mode": "hybrid",
+      "semantic_status": "ready",
+      "ranked": [
+        "planar.json:9:1",
+        "planar.json:15:1",
+        "problems.json:1:3",
+        "sphere.json:2:3"
+      ],
+      "rank": 3,
+      "without_model": {
+        "sources": [
+          "planar.json:9:1"
+        ],
+        "kind": "excerpt",
+        "pass": false
+      },
+      "ms": 45
+    },
+    "planar-blockers.p": {
+      "mode": "hybrid",
+      "semantic_status": "ready",
+      "ranked": [
+        "start.json:4:1",
+        "workspace.json:2:7",
+        "problems.json:1:3",
+        "runs.json:6:1"
+      ],
+      "rank": 3,
+      "without_model": {
+        "sources": [
+          "start.json:4:1"
+        ],
+        "kind": "excerpt",
+        "pass": false
+      },
+      "ms": 45
+    },
+    "lpf-units": {
+      "mode": "hybrid",
+      "semantic_status": "ready",
+      "ranked": [
+        "stack.json:12:1",
+        "stack.json:12:6",
+        "stack.json:12:4"
+      ],
+      "rank": 1,
+      "without_model": {
+        "sources": [
+          "stack.json:12:1"
+        ],
+        "kind": "excerpt",
+        "pass": true
+      },
+      "ms": 20
+    },
+    "lpf-units.p": {
+      "mode": "hybrid",
+      "semantic_status": "ready",
+      "ranked": [],
+      "rank": null,
+      "without_model": {
+        "sources": [],
+        "kind": "clarification",
+        "pass": false
+      },
+      "ms": 20
+    },
+    "binary-altium": {
+      "mode": "hybrid",
+      "semantic_status": "ready",
+      "ranked": [
+        "pcb-file-import.json:1:1"
+      ],
+      "rank": 1,
+      "without_model": {
+        "sources": [
+          "pcb-file-import.json:1:1"
+        ],
+        "kind": "excerpt",
+        "pass": true
+      },
+      "ms": 19
+    },
+    "plugin-local-storage": {
+      "mode": "hybrid",
+      "semantic_status": "ready",
+      "ranked": [
+        "plugins.json:8:1"
+      ],
+      "rank": 1,
+      "without_model": {
+        "sources": [
+          "plugins.json:8:1"
+        ],
+        "kind": "excerpt",
+        "pass": true
+      },
+      "ms": 21
+    },
+    "nuclear-fusion": {
+      "mode": "hybrid",
+      "semantic_status": "ready",
+      "ranked": [
+        "plugins.json:1:1"
+      ],
+      "rank": null,
+      "without_model": {
+        "sources": [
+          "plugins.json:1:1"
+        ],
+        "kind": "excerpt",
+        "pass": false
+      },
+      "ms": 18
+    },
+    "thermal-map": {
+      "mode": "hybrid",
+      "semantic_status": "ready",
+      "ranked": [],
+      "rank": null,
+      "without_model": {
+        "sources": [],
+        "kind": "clarification",
+        "pass": true
+      },
+      "ms": 30
+    },
+    "dxf-export": {
+      "mode": "hybrid",
+      "semantic_status": "ready",
+      "ranked": [],
+      "rank": null,
+      "without_model": {
+        "sources": [],
+        "kind": "clarification",
+        "pass": true
+      },
+      "ms": 20
+    },
+    "sms-on-completion": {
+      "mode": "hybrid",
+      "semantic_status": "ready",
+      "ranked": [],
+      "rank": null,
+      "without_model": {
+        "sources": [],
+        "kind": "clarification",
+        "pass": true
+      },
+      "ms": 20
+    },
+    "dropbox-sync": {
+      "mode": "hybrid",
+      "semantic_status": "ready",
+      "ranked": [],
+      "rank": null,
+      "without_model": {
+        "sources": [],
+        "kind": "clarification",
+        "pass": true
+      },
+      "ms": 21
+    },
+    "automatic-pdf": {
+      "mode": "hybrid",
+      "semantic_status": "ready",
+      "ranked": [],
+      "rank": null,
+      "without_model": {
+        "sources": [],
+        "kind": "clarification",
+        "pass": true
+      },
+      "ms": 22
+    },
+    "material-catalog-sync": {
+      "mode": "hybrid",
+      "semantic_status": "ready",
+      "ranked": [],
+      "rank": null,
+      "without_model": {
+        "sources": [],
+        "kind": "clarification",
+        "pass": true
+      },
+      "ms": 33
+    },
+    "touchstone-password": {
+      "mode": "hybrid",
+      "semantic_status": "ready",
+      "ranked": [
+        "files.json:4:2"
+      ],
+      "rank": null,
+      "without_model": {
+        "sources": [
+          "files.json:4:2"
+        ],
+        "kind": "excerpt",
+        "pass": false
+      },
+      "ms": 21
+    }
+  },
+  "webhook_started": "2026-12-22T13:14:19.596082+00:00",
+  "webhook": {
+    "plugin-menu": {
+      "sources": [
+        "plugin-optics.json:2:1"
+      ],
+      "kind": "summary",
+      "pass": false,
+      "retrieval": {
+        "mode": "hybrid",
+        "semantic_status": "ready"
+      },
+      "mode": "help",
+      "model_used": true,
+      "ms": 486,
+      "answer": "В меню ⋯ откройте «Настройки». В группе «Плагины» выберите «Линзы и лучи». Нажмите «Открыть оптическую схему»."
+    },
+    "plugin-menu.p": {
+      "sources": [
+        "start.json:3:4",
+        "workspace.json:12:1"
+      ],
+      "kind": "summary",
+      "pass": false,
+      "retrieval": {
+        "mode": "hybrid",
+        "semantic_status": "ready"
+      },
+      "mode": "help",
+      "model_used": true,
+      "ms": 577,
+      "answer": "Меню ⋯ доступно в нижнем правом углу стартового экрана. Вы можете использовать поиск команд, нажав Ctrl+K или кликнув на кнопку Команды, чтобы найти установленное расширение."
+    },
+    "optics-open": {
+      "sources": [
+        "plugin-optics.json:2:1"
+      ],
+      "kind": "summary",
+      "pass": true,
+      "retrieval": {
+        "mode": "hybrid",
+        "semantic_status": "ready"
+      },
+      "mode": "help",
+      "model_used": true,
+      "ms": 620,
+      "answer": "В меню ⋯ откройте «Настройки». В группе «Плагины» выберите «Линзы и лучи». Нажмите «Открыть оптическую схему»."
+    },
+    "optics-open.p": {
+      "sources": [
+        "plugin-optics.json:2:2",
+        "plugin-optics.json:2:1"
+      ],
+      "kind": "summary",
+      "pass": true,
+      "retrieval": {
+        "mode": "hybrid",
+        "semantic_status": "ready"
+      },
+      "mode": "help",
+      "model_used": true,
+      "ms": 700,
+      "answer": "В меню ⋯ откройте «Настройки». В группе «Плагины» выберите «Линзы и лучи». Нажмите «Открыть оптическую схему». После этого на сцене появятся линза и источник света."
+    },
+    "touchstone-source": {
+      "sources": [
+        "circuit.json:9:3"
+      ],
+      "kind": "summary",
+      "pass": true,
+      "retrieval": {
+        "mode": "hybrid",
+        "semantic_status": "ready"
+      },
+      "mode": "help",
+      "model_used": true,
+      "ms": 479,
+      "answer": "Источник данных Touchstone выбирается в поле «Touchstone-файл (file)» через меню «Источник…»."
+    },
+    "touchstone-source.p": {
+      "sources": [
+        "circuit.json:9:3",
+        "circuit.json:9:4"
+      ],
+      "kind": "summary",
+      "pass": true,
+      "retrieval": {
+        "mode": "hybrid",
+        "semantic_status": "ready"
+      },
+      "mode": "help",
+      "model_used": true,
+      "ms": 587,
+      "answer": "Выбор источника для файла .s2p осуществляется через меню «Источник…» у поля «Touchstone-файл (file)». В этом меню доступна опция «Файл с этого компьютера…» для выбора файла .s2p."
+    },
+    "step-import": {
+      "sources": [
+        "geometry.json:11:1"
+      ],
+      "kind": "summary",
+      "pass": true,
+      "retrieval": {
+        "mode": "hybrid",
+        "semantic_status": "ready"
+      },
+      "mode": "help",
+      "model_used": true,
+      "ms": 375,
+      "answer": "Кнопка импорта STEP находится в группе «Файл»."
+    },
+    "step-import.p": {
+      "sources": [
+        "geometry.json:11:1"
+      ],
+      "kind": "summary",
+      "pass": true,
+      "retrieval": {
+        "mode": "hybrid",
+        "semantic_status": "ready"
+      },
+      "mode": "help",
+      "model_used": true,
+      "ms": 474,
+      "answer": "В группе «Файл» нажмите кнопку импорта и выберите файл .stp. Его тела войдут в сцену рядом с нарисованными."
+    },
+    "sphere-capacitance": {
+      "sources": [
+        "sphere.json:3:1"
+      ],
+      "kind": "summary",
+      "pass": false,
+      "retrieval": {
+        "mode": "hybrid",
+        "semantic_status": "ready"
+      },
+      "mode": "help",
+      "model_used": true,
+      "ms": 421,
+      "answer": "Эталонная ёмкость сферы радиусом 1 мм в вакууме составляет около 0.1113 пФ."
+    },
+    "sphere-capacitance.p": {
+      "sources": [
+        "sphere.json:3:1"
+      ],
+      "kind": "summary",
+      "pass": false,
+      "retrieval": {
+        "mode": "hybrid",
+        "semantic_status": "ready"
+      },
+      "mode": "help",
+      "model_used": true,
+      "ms": 478,
+      "answer": "Теоретическое значение ёмкости для изолированного шарика радиусом один миллиметр в вакууме составляет около 0.1113 пФ."
+    },
+    "deleted-variable": {
+      "sources": [
+        "problems.json:1:18",
+        "variables.json:3:1"
+      ],
+      "kind": "summary",
+      "pass": true,
+      "retrieval": {
+        "mode": "hybrid",
+        "semantic_status": "ready"
+      },
+      "mode": "help",
+      "model_used": true,
+      "ms": 443,
+      "answer": "Поле краснеет и сохраняет последнее число, а «Рассчитать» ждёт, чтобы получить новое значение или переменную."
+    },
+    "deleted-variable.p": {
+      "sources": [
+        "problems.json:1:18",
+        "variables.json:3:1"
+      ],
+      "kind": "summary",
+      "pass": true,
+      "retrieval": {
+        "mode": "hybrid",
+        "semantic_status": "ready"
+      },
+      "mode": "help",
+      "model_used": true,
+      "ms": 490,
+      "answer": "Поле с неработающей формулой краснеет и сохраняет последнее число. Впишите число или другую переменную, чтобы продолжить работу."
+    },
+    "run-template": {
+      "sources": [
+        "runs.json:6:1"
+      ],
+      "kind": "summary",
+      "pass": true,
+      "retrieval": {
+        "mode": "hybrid",
+        "semantic_status": "ready"
+      },
+      "mode": "help",
+      "model_used": true,
+      "ms": 386,
+      "answer": "При запуске расчёта через Ctrl+Enter открытый для просмотра шаблон добавляется в проект."
+    },
+    "run-template.p": {
+      "sources": [
+        "sphere.json:2:1",
+        "start.json:5:1"
+      ],
+      "kind": "summary",
+      "pass": false,
+      "retrieval": {
+        "mode": "hybrid",
+        "semantic_status": "ready"
+      },
+      "mode": "help",
+      "model_used": true,
+      "ms": 439,
+      "answer": "Если нажать «Рассчитать» прямо во время просмотра шаблона, шаблон добавится в проект."
+    },
+    "stale-field": {
+      "sources": [
+        "results.json:4:2"
+      ],
+      "kind": "summary",
+      "pass": true,
+      "retrieval": {
+        "mode": "hybrid",
+        "semantic_status": "ready"
+      },
+      "mode": "help",
+      "model_used": true,
+      "ms": 542,
+      "answer": "После изменения расчётной сетки недоступны картины поля на разрезе, так как они привязаны к расчётной сетке. Для их восстановления необходимо выполнить новый расчёт."
+    },
+    "stale-field.p": {
+      "sources": [],
+      "kind": "clarification",
+      "pass": false,
+      "retrieval": {
+        "mode": "hybrid",
+        "semantic_status": "ready"
+      },
+      "mode": "abstain",
+      "model_used": false,
+      "ms": 110,
+      "answer": "В локальной справке не нашлось подходящего фрагмента. Уточните название инструмента, параметра или текст сообщения САПР."
+    },
+    "save-as": {
+      "sources": [
+        "workspace.json:13:4"
+      ],
+      "kind": "summary",
+      "pass": false,
+      "retrieval": {
+        "mode": "hybrid",
+        "semantic_status": "ready"
+      },
+      "mode": "help",
+      "model_used": true,
+      "ms": 442,
+      "answer": "Для выбора нового файла для последующих сохранений проекта используется команда 'Сохранить проект в новый файл' (Ctrl+Shift+S)."
+    },
+    "save-as.p": {
+      "sources": [
+        "files.json:2:1",
+        "workspace.json:13:4"
+      ],
+      "kind": "summary",
+      "pass": false,
+      "retrieval": {
+        "mode": "hybrid",
+        "semantic_status": "ready"
+      },
+      "mode": "help",
+      "model_used": true,
+      "ms": 447,
+      "answer": "Для записи проекта под другим именем и сохранения в эту копию используйте пункт меню ⋯ → Сохранить (Ctrl+S)."
+    },
+    "session-expired": {
+      "sources": [
+        "server.json:7:1"
+      ],
+      "kind": "summary",
+      "pass": false,
+      "retrieval": {
+        "mode": "hybrid",
+        "semantic_status": "ready"
+      },
+      "mode": "help",
+      "model_used": true,
+      "ms": 373,
+      "answer": "Войдите заново в новой вкладке того же браузера, вернитесь в эту вкладку и сохраните проект."
+    },
+    "session-expired.p": {
+      "sources": [
+        "server.json:7:1"
+      ],
+      "kind": "summary",
+      "pass": false,
+      "retrieval": {
+        "mode": "hybrid",
+        "semantic_status": "ready"
+      },
+      "mode": "help",
+      "model_used": true,
+      "ms": 418,
+      "answer": "Войдите заново в новой вкладке того же браузера, вернитесь в эту вкладку и сохраните проект."
+    },
+    "canvas-marker": {
+      "sources": [
+        "markers.json:2:1"
+      ],
+      "kind": "summary",
+      "pass": true,
+      "retrieval": {
+        "mode": "hybrid",
+        "semantic_status": "ready"
+      },
+      "mode": "help",
+      "model_used": true,
+      "ms": 792,
+      "answer": "Чтобы поставить маркер на кривую на полотне, используйте инструмент Маркер (M) на полосе над страницей, затем щелкните по кривой. Маркер привяжется к ближайшему отсчёту. На графике вкладки Результаты маркер ставится при одном щелчке по графику."
+    },
+    "canvas-marker.p": {
+      "sources": [
+        "results.json:6:6",
+        "circuit.json:16:7"
+      ],
+      "kind": "summary",
+      "pass": false,
+      "retrieval": {
+        "mode": "hybrid",
+        "semantic_status": "ready"
+      },
+      "mode": "help",
+      "model_used": true,
+      "ms": 757,
+      "answer": "Щелчок мыши между отсчётами на странице полотна ставит маркер, и его подпись показывает значения всех кривых в этой точке с единицами. Если щёлкнуть между отсчётами, маркер тянется вдоль кривой или шагает по отсчётам стрелками."
+    },
+    "default-materials": {
+      "sources": [
+        "materials.json:3:1",
+        "materials.json:2:1"
+      ],
+      "kind": "summary",
+      "pass": true,
+      "retrieval": {
+        "mode": "hybrid",
+        "semantic_status": "ready"
+      },
+      "mode": "help",
+      "model_used": true,
+      "ms": 469,
+      "answer": "Новые диэлектрические детали по умолчанию сделаны из вакуума, а новые металлические - из PEC."
+    },
+    "default-materials.p": {
+      "sources": [],
+      "kind": "clarification",
+      "pass": false,
+      "retrieval": {
+        "mode": "hybrid",
+        "semantic_status": "ready"
+      },
+      "mode": "abstain",
+      "model_used": false,
+      "ms": 126,
+      "answer": "В локальной справке не нашлось подходящего фрагмента. Уточните название инструмента, параметра или текст сообщения САПР."
+    },
+    "cell-defaults": {
+      "sources": [
+        "pcell.json:7:1"
+      ],
+      "kind": "summary",
+      "pass": true,
+      "retrieval": {
+        "mode": "hybrid",
+        "semantic_status": "ready"
+      },
+      "mode": "help",
+      "model_used": true,
+      "ms": 532,
+      "answer": "Чтобы перенести пробные значения в параметры ячейки проекта, используйте команду «Сделать значениями по умолчанию» в редакторе параметризованных ячеек."
+    },
+    "cell-defaults.p": {
+      "sources": [
+        "pcell.json:7:1"
+      ],
+      "kind": "summary",
+      "pass": true,
+      "retrieval": {
+        "mode": "hybrid",
+        "semantic_status": "ready"
+      },
+      "mode": "help",
+      "model_used": true,
+      "ms": 447,
+      "answer": "Нажмите «Сделать значениями по умолчанию», чтобы размеры, подобранные с помощью ползунков, стали исходными."
+    },
+    "planar-extension": {
+      "sources": [
+        "planar.json:14:1"
+      ],
+      "kind": "summary",
+      "pass": true,
+      "retrieval": {
+        "mode": "hybrid",
+        "semantic_status": "ready"
+      },
+      "mode": "help",
+      "model_used": true,
+      "ms": 455,
+      "answer": "Правило EXTENSION измеряет выступ слоя B за A там, где фигуры перекрываются. Полностью раздельные фигуры этим правилом не проверяются."
+    },
+    "planar-extension.p": {
+      "sources": [
+        "planar.json:14:1"
+      ],
+      "kind": "summary",
+      "pass": true,
+      "retrieval": {
+        "mode": "hybrid",
+        "semantic_status": "ready"
+      },
+      "mode": "help",
+      "model_used": true,
+      "ms": 474,
+      "answer": "При проверке топологии правилом EXTENSION выступ слоя B за A оценивается там, где фигуры перекрываются. Полностью раздельные фигуры этим правилом не проверяются."
+    },
+    "mesh-tolerance": {
+      "sources": [
+        "mesh.json:6:2"
+      ],
+      "kind": "summary",
+      "pass": true,
+      "retrieval": {
+        "mode": "hybrid",
+        "semantic_status": "ready"
+      },
+      "mode": "help",
+      "model_used": true,
+      "ms": 622,
+      "answer": "Допуск сходимости по сетке (S) 0,01 вблизи глубокого нуля S₁₁ означает, что абсолютное изменение коэффициента 0,01 допустимо, даже приближаясь к глубокому нулю S₁₁."
+    },
+    "mesh-tolerance.p": {
+      "sources": [
+        "mesh.json:6:2"
+      ],
+      "kind": "summary",
+      "pass": true,
+      "retrieval": {
+        "mode": "hybrid",
+        "semantic_status": "ready"
+      },
+      "mode": "help",
+      "model_used": true,
+      "ms": 560,
+      "answer": "При допуске 0,01 допустимо абсолютное изменение коэффициента 0,01, даже вблизи глубокого нуля S₁₁."
+    },
+    "section-extrude": {
+      "sources": [
+        "section.json:13:1"
+      ],
+      "kind": "summary",
+      "pass": true,
+      "retrieval": {
+        "mode": "hybrid",
+        "semantic_status": "ready"
+      },
+      "mode": "help",
+      "model_used": true,
+      "ms": 417,
+      "answer": "Через меню «Экспорт» → «Выдавить в 3D-модель»."
+    },
+    "section-extrude.p": {
+      "sources": [
+        "section.json:7:3"
+      ],
+      "kind": "excerpt",
+      "pass": false,
+      "retrieval": {
+        "mode": "hybrid",
+        "semantic_status": "ready"
+      },
+      "mode": "help",
+      "model_used": false,
+      "ms": 946,
+      "answer": "«• Геометрия задаётся в единице «Длина» из «Параметров модели» («как на чертеже: мм» - единица, в которой сечение нарисовано). Другая единица пересчитывает сечение с сохранением размеров. Там же выбираются единицы результатов, в том числе «Волновое сопротивление» (|Z0|) и «Затухание» (α: дБ/м, дБ/см, дБ/мм, Нп/м).»",
+      "notice": "Не удалось получить проверяемый ответ модели. Показана выдержка из локальной справки."
+    },
+    "waveguide-export": {
+      "sources": [
+        "waveguide.json:3:1"
+      ],
+      "kind": "summary",
+      "pass": true,
+      "retrieval": {
+        "mode": "hybrid",
+        "semantic_status": "ready"
+      },
+      "mode": "help",
+      "model_used": true,
+      "ms": 432,
+      "answer": "Команда 'Модальные S-параметры волновода' сохраняет модальные S-параметры в файле .modal.json."
+    },
+    "waveguide-export.p": {
+      "sources": [
+        "waveguide.json:3:1"
+      ],
+      "kind": "summary",
+      "pass": true,
+      "retrieval": {
+        "mode": "hybrid",
+        "semantic_status": "ready"
+      },
+      "mode": "help",
+      "model_used": true,
+      "ms": 580,
+      "answer": "Пункт выгрузки комплексных S-параметров волновода вместе с частотами и списком портов называется 'Модальные S-параметры волновода'. Файл с такими данными имеет суффикс .modal.json."
+    },
+    "reactive-equivalents": {
+      "sources": [
+        "network-measurements.json:5:1"
+      ],
+      "kind": "summary",
+      "pass": true,
+      "retrieval": {
+        "mode": "hybrid",
+        "semantic_status": "ready"
+      },
+      "mode": "help",
+      "model_used": true,
+      "ms": 572,
+      "answer": "При f = 0 реактивные эквиваленты не определены. Это видно на графике как разрывы и предупреждение; плохая обусловленность S → Z также отмечается."
+    },
+    "reactive-equivalents.p": {
+      "sources": [
+        "network-measurements.json:5:1"
+      ],
+      "kind": "summary",
+      "pass": true,
+      "retrieval": {
+        "mode": "hybrid",
+        "semantic_status": "ready"
+      },
+      "mode": "help",
+      "model_used": true,
+      "ms": 580,
+      "answer": "На нулевой частоте реактивные эквиваленты не определены, поэтому показывается разрыв кривой и предупреждение. Это связано с тем, что при f = 0 реактивные эквиваленты не определены."
+    },
+    "planar-blockers": {
+      "sources": [
+        "problems.json:1:3"
+      ],
+      "kind": "summary",
+      "pass": false,
+      "retrieval": {
+        "mode": "hybrid",
+        "semantic_status": "ready"
+      },
+      "mode": "help",
+      "model_used": true,
+      "ms": 393,
+      "answer": "Пустой стек и пустую топологию называет строка состояния над сценой."
+    },
+    "planar-blockers.p": {
+      "sources": [
+        "start.json:4:1",
+        "problems.json:1:3"
+      ],
+      "kind": "summary",
+      "pass": false,
+      "retrieval": {
+        "mode": "hybrid",
+        "semantic_status": "ready"
+      },
+      "mode": "help",
+      "model_used": true,
+      "ms": 649,
+      "answer": "Красная строка в карточке проверки модели в правом верхнем углу сцены указывает на ошибки, мешающие запуску. Подсказка недоступной кнопки и строка состояния справа от вкладок также называют причину."
+    },
+    "lpf-units": {
+      "sources": [
+        "stack.json:12:1"
+      ],
+      "kind": "summary",
+      "pass": true,
+      "retrieval": {
+        "mode": "hybrid",
+        "semantic_status": "ready"
+      },
+      "mode": "help",
+      "model_used": true,
+      "ms": 366,
+      "answer": "Длины в файле процесса AWR (.lpf) читаются в метрах."
+    },
+    "lpf-units.p": {
+      "sources": [],
+      "kind": "clarification",
+      "pass": false,
+      "retrieval": {
+        "mode": "hybrid",
+        "semantic_status": "ready"
+      },
+      "mode": "abstain",
+      "model_used": false,
+      "ms": 122,
+      "answer": "В локальной справке не нашлось подходящего фрагмента. Уточните название инструмента, параметра или текст сообщения САПР."
+    },
+    "binary-altium": {
+      "sources": [
+        "pcb-file-import.json:1:1"
+      ],
+      "kind": "summary",
+      "pass": true,
+      "retrieval": {
+        "mode": "hybrid",
+        "semantic_status": "ready"
+      },
+      "mode": "help",
+      "model_used": true,
+      "ms": 337,
+      "answer": "Двоичные файлы Altium .PcbDoc не поддерживаются через «Импорт файла платы»."
+    },
+    "plugin-local-storage": {
+      "sources": [
+        "plugins.json:8:1"
+      ],
+      "kind": "summary",
+      "pass": false,
+      "retrieval": {
+        "mode": "hybrid",
+        "semantic_status": "ready"
+      },
+      "mode": "help",
+      "model_used": true,
+      "ms": 352,
+      "answer": "Для записи и чтения настроек через доступное окно плагина используйте методы storage.get и storage.set."
+    },
+    "nuclear-fusion": {
+      "sources": [
+        "plugins.json:1:1"
+      ],
+      "kind": "summary",
+      "pass": false,
+      "retrieval": {
+        "mode": "hybrid",
+        "semantic_status": "ready"
+      },
+      "mode": "help",
+      "model_used": true,
+      "ms": 499,
+      "answer": "Ядерный синтез в EMStudio осуществляется через плагины, например, синтез фильтра или load-pull. Для этого нужно написать и подключить соответствующий плагин в Studio."
+    },
+    "thermal-map": {
+      "sources": [],
+      "kind": "clarification",
+      "pass": true,
+      "retrieval": {
+        "mode": "hybrid",
+        "semantic_status": "ready"
+      },
+      "mode": "abstain",
+      "model_used": false,
+      "ms": 124,
+      "answer": "В локальной справке не нашлось подходящего фрагмента. Уточните название инструмента, параметра или текст сообщения САПР."
+    },
+    "dxf-export": {
+      "sources": [],
+      "kind": "clarification",
+      "pass": true,
+      "retrieval": {
+        "mode": "hybrid",
+        "semantic_status": "ready"
+      },
+      "mode": "abstain",
+      "model_used": false,
+      "ms": 114,
+      "answer": "В локальной справке не нашлось подходящего фрагмента. Уточните название инструмента, параметра или текст сообщения САПР."
+    },
+    "sms-on-completion": {
+      "sources": [],
+      "kind": "clarification",
+      "pass": true,
+      "retrieval": {
+        "mode": "hybrid",
+        "semantic_status": "ready"
+      },
+      "mode": "abstain",
+      "model_used": false,
+      "ms": 112,
+      "answer": "В локальной справке не нашлось подходящего фрагмента. Уточните название инструмента, параметра или текст сообщения САПР."
+    },
+    "dropbox-sync": {
+      "sources": [],
+      "kind": "clarification",
+      "pass": true,
+      "retrieval": {
+        "mode": "hybrid",
+        "semantic_status": "ready"
+      },
+      "mode": "abstain",
+      "model_used": false,
+      "ms": 117,
+      "answer": "В локальной справке не нашлось подходящего фрагмента. Уточните название инструмента, параметра или текст сообщения САПР."
+    },
+    "automatic-pdf": {
+      "sources": [],
+      "kind": "clarification",
+      "pass": true,
+      "retrieval": {
+        "mode": "hybrid",
+        "semantic_status": "ready"
+      },
+      "mode": "abstain",
+      "model_used": false,
+      "ms": 110,
+      "answer": "В локальной справке не нашлось подходящего фрагмента. Уточните название инструмента, параметра или текст сообщения САПР."
+    },
+    "material-catalog-sync": {
+      "sources": [],
+      "kind": "clarification",
+      "pass": true,
+      "retrieval": {
+        "mode": "hybrid",
+        "semantic_status": "ready"
+      },
+      "mode": "abstain",
+      "model_used": false,
+      "ms": 115,
+      "answer": "В локальной справке не нашлось подходящего фрагмента. Уточните название инструмента, параметра или текст сообщения САПР."
+    },
+    "touchstone-password": {
+      "sources": [
+        "files.json:4:2"
+      ],
+      "kind": "summary",
+      "pass": false,
+      "retrieval": {
+        "mode": "hybrid",
+        "semantic_status": "ready"
+      },
+      "mode": "help",
+      "model_used": true,
+      "ms": 430,
+      "answer": "Информация о изменении стандартного пароля, установленного Studio при экспорте файлов Touchstone, отсутствует в предоставленном фрагменте справки."
+    }
+  },
+  "first": {
+    "sources": [
+      "plugin-optics.json:2:1"
+    ],
+    "kind": "summary",
+    "pass": false,
+    "retrieval": {
+      "mode": "hybrid",
+      "semantic_status": "ready"
+    },
+    "mode": "help",
+    "model_used": true,
+    "ms": 569,
+    "answer": "В меню ⋯ откройте «Настройки». В группе «Плагины» выберите «Линзы и лучи». Нажмите «Открыть оптическую схему»."
+  },
+  "unmatched_sources": []
+}

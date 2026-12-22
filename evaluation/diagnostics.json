@@ -1,0 +1,77 @@
+{
+  "started": "2026-12-22T13:22:20.115387+00:00",
+  "loaded_before": [],
+  "loaded_after": [
+    "bge-m3:latest",
+    "qwen2.5:7b-instruct"
+  ],
+  "index": {
+    "version": "e8cc8c6ef78f3419ba97e752cc71033e4c85be779379d1537af52c270740a5c4",
+    "source_version": "11723ad641b758166ba4a9ade1d02da46fa87d1e8a19076e41b2aba9199f5e08",
+    "published_at": "2026-12-15T15:30:06.718046+00:00"
+  },
+  "calls": [
+    {
+      "question": "Где в EMStudio открыть список установленных плагинов?",
+      "ms": 3553,
+      "mode": "help",
+      "answer_kind": "summary",
+      "model_used": true,
+      "retrieval": {
+        "mode": "hybrid",
+        "semantic_status": "ready"
+      },
+      "answer": "В меню ⋯ откройте «Настройки». В группе «Плагины» выберите «Линзы и лучи». Нажмите «Открыть оптическую схему».",
+      "sources": [
+        "plugin-optics.json:2:1"
+      ]
+    },
+    {
+      "question": "Где в EMStudio открыть список установленных плагинов?",
+      "ms": 500,
+      "mode": "help",
+      "answer_kind": "summary",
+      "model_used": true,
+      "retrieval": {
+        "mode": "hybrid",
+        "semantic_status": "ready"
+      },
+      "answer": "В меню ⋯ откройте «Настройки». В группе «Плагины» выберите «Линзы и лучи». Нажмите «Открыть оптическую схему».",
+      "sources": [
+        "plugin-optics.json:2:1"
+      ]
+    },
+    {
+      "question": "Как импортировать Touchstone?",
+      "ms": 735,
+      "mode": "help",
+      "answer_kind": "excerpt",
+      "model_used": false,
+      "retrieval": {
+        "mode": "hybrid",
+        "semantic_status": "ready"
+      },
+      "answer": "«Данные блок берёт из поля «Touchstone-файл (file)». Меню «Источник…» у поля:\n• «Файл с этого компьютера…» - файл .sNp (N до 16), .yNp или .zNp (Y- и Z-параметры переводятся в S), .snp или .ts (число портов - по данным); он хранится внутри схемы.»",
+      "notice": "Не удалось получить проверяемый ответ модели. Показана выдержка из локальной справки.",
+      "sources": [
+        "circuit.json:9:3",
+        "circuit.json:9:4"
+      ]
+    },
+    {
+      "question": "Почему кнопка «Рассчитать» недоступна?",
+      "ms": 107,
+      "mode": "help",
+      "answer_kind": "instruction",
+      "model_used": false,
+      "retrieval": {
+        "mode": "lexical",
+        "semantic_status": "ready"
+      },
+      "answer": "Прочтите строку состояния или подсказку самой кнопки: обе называют первую причину. На сцене ничего нет - откройте модель в дереве. Красная карточка проверки модели - устраните названную причину. У планарной модели нижняя строка пишет, сколько ошибок блокирует расчёт; пустой стек и пустую топологию называет строка состояния над сценой. Схеме нужен включённый анализ и отсутствие ошибок ERC. Во время оптимизации модели считает оптимизатор, его «Стоп» - в окне оптимизации.",
+      "sources": [
+        "problems.json:1:3"
+      ]
+    }
+  ]
+}
