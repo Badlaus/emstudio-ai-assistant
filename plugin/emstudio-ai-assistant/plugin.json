@@ -1,0 +1,46 @@
+{
+  "mom3d_plugin": 1,
+  "id": "emstudio.ai-assistant",
+  "version": "0.2.0",
+  "api": ">=0.1,<0.2",
+  "name": {
+    "ru": "ИИ-ассистент EMStudio",
+    "en": "EMStudio AI assistant"
+  },
+  "maintainer": "Команда ИИ-ассистента",
+  "tier": "A",
+  "permissions": [
+    "n8n.post"
+  ],
+  "windows": [
+    {
+      "id": "main",
+      "title": {
+        "ru": "ИИ-ассистент EMStudio",
+        "en": "EMStudio AI assistant"
+      },
+      "html": "ui/index.html",
+      "styles": [
+        "ui/app.css"
+      ],
+      "scripts": [
+        "ui/mom3d-plugin.js",
+        "ui/app.js"
+      ],
+      "size": [
+        720,
+        620
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "id": "open",
+      "title": {
+        "ru": "ИИ-ассистент EMStudio",
+        "en": "EMStudio AI assistant"
+      },
+      "window": "main"
+    }
+  ]
+}

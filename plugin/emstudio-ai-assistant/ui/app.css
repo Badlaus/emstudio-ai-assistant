@@ -1,0 +1,276 @@
+html, body {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background: var(--surface, #fff);
+  color: var(--text, #182131);
+  font: 14px/1.45 var(--ui, system-ui, sans-serif);
+}
+
+main {
+  box-sizing: border-box;
+  height: 100vh;
+  padding: 14px 16px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+h1 {
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.25;
+}
+
+.top {
+  flex: 0 0 auto;
+}
+
+.muted {
+  color: var(--muted, #667085);
+  font-size: 12px;
+}
+
+.top .muted {
+  margin: 4px 0 0;
+}
+
+.examples {
+  flex: 0 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.chip {
+  font: inherit;
+  font-size: 12px;
+  padding: 4px 9px;
+  border-radius: 999px;
+  border: 1px solid var(--border, #c9d2dc);
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.chip:hover:not(:disabled) {
+  border-color: var(--accent, #125fc6);
+}
+
+.transcript {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-right: 4px;
+}
+
+.empty {
+  margin: 0;
+  color: var(--muted, #667085);
+}
+
+.entry {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  max-width: 94%;
+}
+
+.entry.user {
+  align-self: flex-end;
+}
+
+.entry.assistant {
+  align-self: flex-start;
+}
+
+.bubble {
+  border-radius: 8px;
+  padding: 9px 12px;
+  overflow-wrap: anywhere;
+}
+
+.entry.user .bubble {
+  background: var(--accent, #125fc6);
+  color: var(--accent-contrast, #fff);
+  white-space: pre-wrap;
+}
+
+.entry.assistant .bubble {
+  background: rgba(127, 127, 127, .1);
+  border: 1px solid var(--border, #c9d2dc);
+}
+
+.answer {
+  white-space: pre-wrap;
+}
+
+.pending {
+  color: var(--muted, #667085);
+}
+
+.error {
+  color: var(--danger, #b42318);
+  white-space: pre-wrap;
+}
+
+.notice {
+  margin-top: 8px;
+  padding: 6px 8px;
+  border-radius: 5px;
+  background: rgba(245, 158, 11, .15);
+  font-size: 13px;
+}
+
+.sources {
+  margin-top: 10px;
+  border-top: 1px solid var(--border, #c9d2dc);
+  padding-top: 8px;
+}
+
+.sources h3 {
+  margin: 0 0 4px;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: .03em;
+  color: var(--muted, #667085);
+}
+
+.sources ol {
+  margin: 0;
+  padding-left: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.source-title {
+  font-weight: 600;
+  font-size: 13px;
+}
+
+.sources blockquote {
+  margin: 3px 0 0;
+  padding-left: 9px;
+  border-left: 3px solid var(--border, #c9d2dc);
+  white-space: pre-wrap;
+  font-size: 13px;
+}
+
+.source-meta {
+  margin-top: 2px;
+  color: var(--muted, #667085);
+  font-size: 11px;
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  font-size: 11px;
+}
+
+.badge {
+  padding: 1px 7px;
+  border-radius: 999px;
+  border: 1px solid var(--border, #c9d2dc);
+  color: var(--muted, #667085);
+}
+
+details.raw {
+  font-size: 12px;
+  color: var(--muted, #667085);
+}
+
+details.raw summary {
+  cursor: pointer;
+}
+
+details.raw pre {
+  margin: 5px 0 0;
+  padding: 8px;
+  max-height: 180px;
+  overflow: auto;
+  border: 1px solid var(--border, #c9d2dc);
+  border-radius: 5px;
+  background: var(--surface, #fff);
+  color: var(--text, #182131);
+  font-size: 11px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.composer {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.composer label {
+  font-size: 12px;
+  color: var(--muted, #667085);
+}
+
+textarea {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 64px;
+  padding: 8px 9px;
+  font: inherit;
+  color: inherit;
+  background: transparent;
+  border: 1px solid var(--border, #c9d2dc);
+  border-radius: 6px;
+  resize: vertical;
+}
+
+textarea:focus {
+  outline: 2px solid var(--accent, #125fc6);
+  outline-offset: -1px;
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+button {
+  font: inherit;
+  border: 0;
+  border-radius: 6px;
+  padding: 8px 14px;
+  background: var(--accent, #125fc6);
+  color: var(--accent-contrast, #fff);
+  cursor: pointer;
+}
+
+button.secondary {
+  background: transparent;
+  color: inherit;
+  border: 1px solid var(--border, #c9d2dc);
+}
+
+button:disabled {
+  opacity: .5;
+  cursor: default;
+}
+
+#counter {
+  margin-left: auto;
+}
+
+.status {
+  flex: 0 0 auto;
+  margin: 0;
+  min-height: 1.2em;
+  font-size: 12px;
+  color: var(--muted, #667085);
+}
