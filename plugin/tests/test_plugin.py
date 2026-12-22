@@ -21,7 +21,7 @@ class ManifestTests(unittest.TestCase):
         self.assertEqual(manifest["id"], "emstudio.ai-assistant")
         self.assertRegex(manifest["id"], r"^[a-z0-9][a-z0-9-]*\.[a-z0-9][a-z0-9-]*$")
         self.assertLessEqual(len(manifest["id"]), 64)
-        self.assertEqual(manifest["version"], "0.2.0")
+        self.assertEqual(manifest["version"], "0.2.1")
         self.assertEqual(manifest["api"], ">=0.1,<0.2")
         self.assertEqual(manifest["tier"], "A")
 
@@ -57,6 +57,7 @@ class ManifestTests(unittest.TestCase):
     def test_window_has_no_inline_code_or_network_access(self):
         html = (ROOT / "ui" / "index.html").read_text(encoding="utf-8")
         self.assertNotRegex(html, r"<script\b")
+        self.assertNotRegex(html, r"<form\b")
         self.assertNotRegex(html, r"<style\b")
         self.assertNotRegex(html, r"\son[a-z]+\s*=")
         app = (ROOT / "ui" / "app.js").read_text(encoding="utf-8")
@@ -104,8 +105,8 @@ class ManifestTests(unittest.TestCase):
                     self.assertTrue(any(name.endswith("/ui/mom3d-plugin.js") for name in names))
                     self.assertTrue(any(name.endswith("/ui/app.js") for name in names))
                     self.assertTrue(any(name.endswith("/README.md") for name in names))
-            self.assertEqual(ids["emstudio-ai-assistant-v0_2_0.zip"], "emstudio.ai-assistant")
-            self.assertEqual(ids["emstudio-ai-assistant-personal-v0_2_0.zip"], "bvs.ai-assistant")
+            self.assertEqual(ids["emstudio-ai-assistant-v0_2_1.zip"], "emstudio.ai-assistant")
+            self.assertEqual(ids["emstudio-ai-assistant-personal-v0_2_1.zip"], "bvs.ai-assistant")
 
     def test_ui_behaviour(self):
         result = subprocess.run(

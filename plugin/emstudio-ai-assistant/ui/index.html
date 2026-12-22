@@ -22,15 +22,15 @@
       <p id="empty" class="empty">Задайте вопрос по официальной справке EMStudio. Ответ придёт с указанием источников.</p>
     </section>
 
-    <form id="ask-form" class="composer" autocomplete="off">
+    <div class="composer">
       <label for="question">Вопрос по справке EMStudio</label>
       <textarea id="question" maxlength="2000" rows="3" placeholder="Например: где в EMStudio открыть список плагинов?"></textarea>
       <div class="controls">
-        <button id="ask" type="submit" disabled>Спросить</button>
+        <button id="ask" type="button" disabled>Спросить</button>
         <button id="clear" type="button" class="secondary" disabled>Очистить</button>
         <span id="counter" class="muted" aria-live="off">0 / 2000</span>
       </div>
-    </form>
+    </div>
 
     <p id="status" class="status" role="status">Ожидание подключения SDK…</p>
   </main>

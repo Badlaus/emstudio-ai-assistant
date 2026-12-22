@@ -1,10 +1,9 @@
 (function () {
   'use strict';
-  const APP_VERSION = '0.2.0';
+  const APP_VERSION = '0.2.1';
   const MAX_QUESTION = 2000;
   const el = id => document.getElementById(id);
   const bridge = el('bridge');
-  const form = el('ask-form');
   const input = el('question');
   const askButton = el('ask');
   const clearButton = el('clear');
@@ -246,16 +245,7 @@
     refreshControls();
   });
 
-  input.addEventListener('input', refreshControls);
-  input.addEventListener('keydown', event => {
-    if (event.key === 'Enter' && (event.ctrlKey || event.metaKey) && !event.isComposing) {
-      event.preventDefault();
-      if (!askButton.disabled) form.requestSubmit();
-    }
-  });
-
-  form.addEventListener('submit', event => {
-    event.preventDefault();
+  function submitQuestion() {
     if (!state.ready || state.busy) return;
     const question = input.value.trim();
     const length = countChars(question);
@@ -264,7 +254,18 @@
       return;
     }
     ask(question);
+  }
+
+  input.addEventListener('input', refreshControls);
+  input.addEventListener('keydown', event => {
+    if (event.key === 'Enter' && (event.ctrlKey || event.metaKey) && !event.isComposing) {
+      event.preventDefault();
+      if (!askButton.disabled) submitQuestion();
+    }
   });
+  // Окно плагина работает в песочнице без разрешения форм, поэтому кнопка
+  // обрабатывает нажатие сама, без отправки формы.
+  askButton.addEventListener('click', submitQuestion);
 
   clearButton.addEventListener('click', () => {
     if (state.busy) return;

@@ -82,13 +82,11 @@ class FakeNode {
       isComposing: false,
       preventDefault() { this.defaultPrevented = true; }
     }, extra || {});
+    if (type === 'click' && this.disabled) return event;
     for (const handler of this.listeners[type] || []) handler(event);
     return event;
   }
   focus() {}
-  requestSubmit() {
-    this.dispatch('submit');
-  }
 }
 
 function tick() {
@@ -116,7 +114,6 @@ function createApp(options = {}) {
     chip.dataset.question = 'Вопрос ' + (index + 1);
     return chip;
   });
-  make('form', 'ask-form');
   make('textarea', 'question');
   make('button', 'ask');
   make('button', 'clear');
@@ -173,7 +170,7 @@ async function testReadyAndSuccess() {
   });
   await settle();
   assert.equal(app.calls[0].method, 'host.info');
-  assert.match(app.byId.bridge.textContent, /Плагин 0\.2\.0/);
+  assert.match(app.byId.bridge.textContent, /Плагин 0\.2\.1/);
   assert.match(app.byId.bridge.textContent, /Studio: 1\.1\.13/);
   assert.equal(app.byId.question.disabled, false);
   assert.equal(app.byId.ask.disabled, true);
@@ -186,7 +183,7 @@ async function testReadyAndSuccess() {
   app.byId.question.value = '  Как поставить маркер?  ';
   app.byId.question.dispatch('input');
   assert.equal(app.byId.counter.textContent, '25 / 2000');
-  app.byId['ask-form'].requestSubmit();
+  app.byId.ask.dispatch('click');
   await settle();
 
   assert.equal(app.calls[1].method, 'n8n.post');
@@ -249,7 +246,7 @@ async function testAbstainWithoutSources() {
   await settle();
   app.byId.question.value = 'Как запустить ядерный синтез?';
   app.byId.question.dispatch('input');
-  app.byId['ask-form'].requestSubmit();
+  app.byId.ask.dispatch('click');
   await settle();
   const text = app.transcript.querySelectorAll('.entry')[1].textContent;
   assert.match(text, /В справке нет подтверждения\./);
@@ -266,7 +263,7 @@ async function testServerError() {
   await settle();
   app.byId.question.value = 'Вопрос';
   app.byId.question.dispatch('input');
-  app.byId['ask-form'].requestSubmit();
+  app.byId.ask.dispatch('click');
   await settle();
   const text = app.transcript.querySelectorAll('.entry')[1].textContent;
   assert.match(text, /Сервер не дал ответа: Индекс недоступен\./);
@@ -282,7 +279,7 @@ async function testEmptyAnswer() {
   await settle();
   app.byId.question.value = 'Вопрос';
   app.byId.question.dispatch('input');
-  app.byId['ask-form'].requestSubmit();
+  app.byId.ask.dispatch('click');
   await settle();
   const text = app.transcript.querySelectorAll('.entry')[1].textContent;
   assert.match(text, /поле answer отсутствует или пусто/);
@@ -295,7 +292,7 @@ async function testBridgeError() {
   await settle();
   app.byId.question.value = 'Вопрос';
   app.byId.question.dispatch('input');
-  app.byId['ask-form'].requestSubmit();
+  app.byId.ask.dispatch('click');
   await settle();
   const text = app.transcript.querySelectorAll('.entry')[1].textContent;
   assert.match(text, /Не удалось получить ответ: the method requires an installed plugin/);
@@ -313,14 +310,14 @@ async function testClearAndValidation() {
   app.byId.question.value = 'x'.repeat(2001);
   app.byId.question.dispatch('input');
   assert.equal(app.byId.ask.disabled, true);
-  app.byId['ask-form'].requestSubmit();
+  app.byId.ask.dispatch('click');
   await settle();
   assert.equal(app.calls.filter(call => call.method === 'n8n.post').length, 0);
-  assert.equal(app.byId.status.textContent, 'Введите вопрос длиной от 1 до 2000 символов.');
+  assert.equal(app.byId.status.textContent, 'Готово к вопросу.');
 
   app.byId.question.value = 'Нормальный вопрос';
   app.byId.question.dispatch('input');
-  app.byId['ask-form'].requestSubmit();
+  app.byId.ask.dispatch('click');
   await settle();
   assert.equal(app.transcript.querySelectorAll('.entry').length, 2);
 
@@ -331,7 +328,7 @@ async function testClearAndValidation() {
 
   app.byId.question.value = 'Ещё вопрос';
   app.byId.question.dispatch('input');
-  app.byId['ask-form'].requestSubmit();
+  app.byId.ask.dispatch('click');
   await settle();
   assert.equal(app.transcript.querySelectorAll('.empty').length, 0);
   assert.equal(app.transcript.querySelectorAll('.entry').length, 2);
@@ -355,7 +352,7 @@ async function testCtrlEnterAndPending() {
 
 async function testNoBridge() {
   const byId = {};
-  for (const id of ['bridge', 'ask-form', 'question', 'ask', 'clear', 'counter', 'status', 'transcript']) {
+  for (const id of ['bridge', 'question', 'ask', 'clear', 'counter', 'status', 'transcript']) {
     const node = new FakeNode('div');
     node.id = id;
     byId[id] = node;

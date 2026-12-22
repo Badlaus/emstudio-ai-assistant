@@ -1,7 +1,7 @@
 {
   "mom3d_plugin": 1,
   "id": "emstudio.ai-assistant",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "api": ">=0.1,<0.2",
   "name": {
     "ru": "ИИ-ассистент EMStudio",
