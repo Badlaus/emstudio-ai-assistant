@@ -43,8 +43,12 @@ def validate(dataset, fragments):
     require(expected and len(prompts) == expected, "Пустой набор или повтор ID")
     require(len(set(map(normalized, prompts.values()))) == expected, "Повтор вопроса")
     require(all(0 < len(q.strip()) <= 2000 for q in prompts.values()), "Длина вопроса")
+    def help_articles():
+        return [p for p in (ROOT / "knowledge").glob("*.json")
+                if json.loads(p.read_bytes()).get("collection", "help") == "help"]
+
     require(all(json.loads(p.read_bytes())["export_date"] == dataset["export_date"]
-                for p in (ROOT / "knowledge").glob("*.json")), "Другая дата справки")
+                for p in help_articles()), "Другая дата справки")
     guide = (ROOT / "guide.html").read_text(encoding="utf-8")
     labels = {}
     for case in cases:
