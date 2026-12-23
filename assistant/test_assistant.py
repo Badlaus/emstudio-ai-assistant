@@ -71,10 +71,10 @@ class DataServiceTests(unittest.TestCase):
     def test_direct_authenticated_and_offline_configuration(self):
         with patch.dict(os.environ, {}, clear=True):
             self.assertFalse(ModelSettings.from_environment().public_config()["enabled"])
-            os.environ.update(LLM_BASE_URL="http://llm:8080/v1", LLM_MODEL="qwen")
+            os.environ.update(LLM_BASE_URL="http://llm:8080", LLM_MODEL="qwen")
             config = ModelSettings.from_environment().public_config()
             self.assertEqual(config["transport"], "direct")
-            self.assertEqual(config["endpoint"], "http://llm:8080/v1/chat/completions")
+            self.assertEqual(config["endpoint"], "http://llm:8080/api/chat")
             os.environ["LLM_API_KEY"] = "fixture-value"
             config = ModelSettings.from_environment().public_config()
             self.assertEqual(config["transport"], "authenticated_proxy")

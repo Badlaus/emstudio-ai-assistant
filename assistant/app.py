@@ -50,7 +50,7 @@ class ModelSettings:
         timeout = float(os.environ.get("LLM_TIMEOUT_SECONDS", "90"))
         if not 1 <= timeout <= 160:
             raise ValueError("LLM_TIMEOUT_SECONDS должен быть в диапазоне 1–160.")
-        return cls(base + "/chat/completions" if base else "", model, timeout,
+        return cls(base + "/api/chat" if base else "", model, timeout,
                    os.environ.get("LLM_API_KEY", ""))
 
     def public_config(self):
