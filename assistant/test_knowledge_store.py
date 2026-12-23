@@ -45,6 +45,35 @@ class KnowledgeStoreTests(unittest.TestCase):
         self.assertEqual(result["index"]["sections"], 2)
         self.assertEqual(result["index"]["fragments"], 2)
 
+    def write_domain_source(self):
+        (self.files / "resonator.json").write_text(json.dumps({
+            "title": "Исследование объёмного резонатора", "collection": "domain",
+            "sections": [
+                {"title": "Добротность объёмного резонатора",
+                 "text": "Добротность определяется отношением запасённой энергии к потерям.",
+                 "local_anchor": "1.5", "page": 8},
+            ],
+        }, ensure_ascii=False))
+
+    def test_collection_filtering_and_page(self):
+        self.write_domain_source()
+        docs = self.store.documents()
+        plan = self.store.prepare({"source_version": docs["source_version"],
+                                   "sections": flatten(docs["documents"])})
+        self.store.publish(plan)
+
+        domain = self.store.find({"question": "добротность резонатора", "collection": "domain"})
+        self.assertEqual(len(domain["candidates"]), 1)
+        self.assertEqual(domain["candidates"][0]["collection"], "domain")
+        self.assertEqual(domain["candidates"][0]["page"], 8)
+        self.assertEqual(domain["candidates"][0]["local_anchor"], "1.5")
+        self.assertEqual(domain["candidates"][0]["url"], "")
+
+        self.assertEqual(self.store.find({"question": "добротность резонатора", "collection": "help"})["candidates"], [])
+        self.assertEqual(self.store.find({"question": "красный маркер", "collection": "domain"})["candidates"], [])
+        self.assertEqual(self.store.find({"question": "красный маркер", "collection": "help"})["candidates"][0]["local_anchor"], "marker-1")
+        self.assertEqual(self.store.find({"question": "добротность резонатора"})["candidates"][0]["collection"], "domain")
+
     def test_incomplete_prepare_or_publish_keeps_the_old_index(self):
         original = self.store.status()
         docs = self.store.documents()

@@ -29,7 +29,8 @@ CREATE TABLE IF NOT EXISTS prepared (
 CREATE TABLE IF NOT EXISTS fragments (
   id INTEGER PRIMARY KEY, fragment_id TEXT NOT NULL UNIQUE, title TEXT NOT NULL,
   url TEXT NOT NULL, local_anchor TEXT NOT NULL, quote TEXT NOT NULL,
-  heading_terms TEXT NOT NULL, body_terms TEXT NOT NULL
+  heading_terms TEXT NOT NULL, body_terms TEXT NOT NULL,
+  collection TEXT NOT NULL DEFAULT 'help', page INTEGER
 );
 CREATE TABLE IF NOT EXISTS postings (
   term TEXT NOT NULL, fragment INTEGER NOT NULL, PRIMARY KEY(term, fragment)
@@ -82,6 +83,7 @@ def digest(value):
 def flatten(documents):
     rows = []
     for doc in documents:
+        collection = doc.get("collection", "help")
         for number, section in enumerate(doc["sections"], 1):
             title = section["title"].strip()
             rows.append({
@@ -89,6 +91,7 @@ def flatten(documents):
                 "title": title if title.startswith(doc["title"]) else f"{doc['title']} — {title}",
                 "heading": title, "url": section.get("url") or doc["url"],
                 "local_anchor": section.get("local_anchor", ""), "text": section["text"],
+                "collection": collection, "page": section.get("page"),
             })
     return rows
 
@@ -111,6 +114,7 @@ class KnowledgeStore:
         with closing(self._connect()) as db:
             db.execute("PRAGMA journal_mode=WAL")
             db.executescript(SCHEMA)
+            self._ensure_columns(db)
             initialized = db.execute("SELECT status FROM current_index").fetchone()
         if not initialized:
             batch = self.documents()
@@ -149,6 +153,14 @@ class KnowledgeStore:
     def _connect(self):
         return sqlite3.connect(str(self.db_path), timeout=30)
 
+    @staticmethod
+    def _ensure_columns(db):
+        columns = {row[1] for row in db.execute("PRAGMA table_info(fragments)")}
+        if "collection" not in columns:
+            db.execute("ALTER TABLE fragments ADD COLUMN collection TEXT NOT NULL DEFAULT 'help'")
+        if "page" not in columns:
+            db.execute("ALTER TABLE fragments ADD COLUMN page INTEGER")
+
     def documents(self):
         # The API lists imports from this one directory. Input cannot select a path.
         files = sorted(p for p in self.directory.glob("*.json") if p.is_file() and not p.is_symlink())
@@ -166,7 +178,13 @@ class KnowledgeStore:
             doc = json.loads(raw.decode("utf-8"))
             if not isinstance(doc, dict) or not isinstance(doc.get("title"), str) or not doc["title"].strip():
                 raise ValueError(f"Не указан строковый заголовок статьи в {path.name}")
-            url = source_url(doc.get("url"))
+            collection = doc.get("collection", "help")
+            if collection not in {"help", "domain"}:
+                raise ValueError(f"Недопустимая коллекция {collection!r} в {path.name}")
+            if collection == "domain":
+                url = ""
+            else:
+                url = source_url(doc.get("url"))
             sections = doc.get("sections")
             if not isinstance(sections, list) or not sections or total_sections + len(sections) > MAX_SECTIONS:
                 raise ValueError(f"Некорректное количество подразделов в {path.name}")
@@ -181,11 +199,19 @@ class KnowledgeStore:
                 anchor = section.get("local_anchor", "")
                 if not isinstance(anchor, str):
                     raise ValueError(f"Некорректный якорь подраздела в {path.name}")
+                if collection == "domain":
+                    section_url = ""
+                else:
+                    section_url = source_url(section.get("url") or url)
+                page = section.get("page")
+                if page is not None and (not isinstance(page, int) or isinstance(page, bool)):
+                    raise ValueError(f"Некорректный номер страницы в {path.name}")
                 cleaned.append({
-                    "title": title, "text": text, "url": source_url(section.get("url") or url),
-                    "local_anchor": anchor,
+                    "title": title, "text": text, "url": section_url,
+                    "local_anchor": anchor, "page": page,
                 })
-            documents.append({"id": path.name, "title": doc["title"], "url": url, "sections": cleaned})
+            documents.append({"id": path.name, "title": doc["title"], "url": url,
+                              "collection": collection, "sections": cleaned})
         return {"documents": documents, "source_version": digest(flatten(documents))}
 
     def prepare(self, payload):
@@ -215,6 +241,7 @@ class KnowledgeStore:
                     "section_id": f"{section['document_id']}:{section['ordinal']}",
                     "title": section["title"], "url": section["url"], "local_anchor": section["local_anchor"],
                     "quote": quote, "heading_terms": headings, "body_terms": sorted(terms(quote)),
+                    "collection": section.get("collection", "help"), "page": section.get("page"),
                 }
                 if diagnostic:
                     fragment["diagnostic"] = diagnostic
@@ -258,9 +285,10 @@ class KnowledgeStore:
         section_terms = {}
         diagnostic_rows = 0
         for position, row in enumerate(fragments, 1):
-            db.execute("INSERT INTO fragments VALUES(?,?,?,?,?,?,?,?)", (
+            db.execute("INSERT INTO fragments VALUES(?,?,?,?,?,?,?,?,?,?)", (
                 position, row["fragment_id"], row["title"], row["url"], row["local_anchor"], row["quote"],
                 json.dumps(row["heading_terms"], ensure_ascii=False), json.dumps(row["body_terms"], ensure_ascii=False),
+                row.get("collection", "help"), row.get("page"),
             ))
             tokens = set(row["heading_terms"]) | set(row["body_terms"])
             db.executemany("INSERT INTO postings VALUES(?,?)", ((term, position) for term in tokens))
@@ -299,7 +327,7 @@ class KnowledgeStore:
     def sections(self):
         return self.status()["sections"]
 
-    def _ranked(self, question, limit):
+    def _ranked(self, question, limit, collection="all"):
         tokens = sorted(terms(question))
         with closing(self._connect()) as db:
             db.execute("BEGIN")
@@ -308,13 +336,16 @@ class KnowledgeStore:
                 return [], status, None
             marks = ",".join("?" for _ in tokens)
             weights = dict(db.execute(f"SELECT term, weight FROM weights WHERE term IN ({marks})", tokens))
+            collection_filter = " AND collection = ?" if collection in {"help", "domain"} else ""
             rows = db.execute(f"""
-                SELECT title, url, quote, local_anchor, heading_terms, body_terms, fragment_id
+                SELECT title, url, quote, local_anchor, heading_terms, body_terms, fragment_id, collection, page
                 FROM fragments WHERE id IN (SELECT fragment FROM postings WHERE term IN ({marks}))
+                {collection_filter}
                 ORDER BY id
-            """, tokens)
-            passages = (Passage(title, url, quote, anchor, set(json.loads(heading)), set(json.loads(body)), fid)
-                        for title, url, quote, anchor, heading, body, fid in rows)
+            """, tokens + ([collection] if collection_filter else []))
+            passages = (Passage(title, url, quote, anchor, set(json.loads(heading)), set(json.loads(body)),
+                                fid, collection, page)
+                        for title, url, quote, anchor, heading, body, fid, collection, page in rows)
             ranked = rank(question, passages, weights, limit)
             direct = None
             if ranked and (len(ranked) == 1 or ranked[0][1] > ranked[1][1]) and (key := symptom_key(question)):
@@ -332,13 +363,16 @@ class KnowledgeStore:
 
     def find(self, payload):
         question = question_text(payload)
+        collection = payload.get("collection", "all") if isinstance(payload, dict) else "all"
+        if collection not in {"help", "domain", "all"}:
+            collection = "all"
         limit = 4
-        lexical, status, direct = self._ranked(question, limit)
+        lexical, status, direct = self._ranked(question, limit, collection)
         semantic_status = self.semantic_status(status["version"])
         mode = "lexical"
         ranked = [(passage, score, None) for passage, score in lexical]
         if self.semantic and not direct and terms(question) and semantic_status == "ready":
-            semantic_status, semantic = self.semantic.find(question, status["version"], limit * 2)
+            semantic_status, semantic = self.semantic.find(question, status["version"], limit * 2, collection)
             if semantic_status == "ready":
                 mode = "hybrid"
                 ranked = combine_rankings(

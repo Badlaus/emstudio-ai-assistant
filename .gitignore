@@ -19,6 +19,9 @@ __pycache__/
 venv/
 .pytest_cache/
 
+# Domain knowledge documents (kept out of git)
+knowledge/domain-*.json
+
 # Runtime databases
 *.sqlite
 *.sqlite3

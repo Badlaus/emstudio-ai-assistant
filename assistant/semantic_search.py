@@ -47,11 +47,13 @@ def semantic_question(question):
     return question
 
 
-def semantic_rank(question, entries, vector, limit):
+def semantic_rank(question, entries, vector, limit, collection="all"):
     query_terms = terms(question)
     identifiers = {term for term in query_terms if re.fullmatch(r"[a-z][a-z0-9]+", term)}
     hits = []
     for passage, stored in entries:
+        if collection in {"help", "domain"} and passage.collection != collection:
+            continue
         passage_terms = passage.heading_terms | passage.body_terms
         if not identifiers.issubset(passage_terms) or not query_terms & passage.body_terms:
             continue
@@ -117,7 +119,7 @@ class SemanticIndex:
         snapshot = self._snapshot
         return "ready" if snapshot and snapshot.version == version else self._building_state
 
-    def find(self, question, version, limit):
+    def find(self, question, version, limit, collection="all"):
         snapshot = self._snapshot
         if not snapshot or snapshot.version != version:
             return self._building_state, []
@@ -128,7 +130,7 @@ class SemanticIndex:
             return "unavailable", []
         if len(vector) != snapshot.dimensions:
             return "unavailable", []
-        return "ready", semantic_rank(query, snapshot.entries, vector, limit)
+        return "ready", semantic_rank(query, snapshot.entries, vector, limit, collection)
 
     def continuation(self, passage, version):
         # Include the first step when an excerpt ends by introducing a list.
@@ -167,7 +169,7 @@ class SemanticIndex:
                 return
             cache_key = sha256(f"1\n{self._client.identity}\n{version}".encode()).hexdigest()
             rows = db.execute("""
-                SELECT id, title, url, quote, local_anchor, heading_terms, body_terms, fragment_id
+                SELECT id, title, url, quote, local_anchor, heading_terms, body_terms, fragment_id, collection, page
                 FROM fragments ORDER BY id
             """).fetchall()
             stored = db.execute("SELECT cache_key FROM semantic_state WHERE singleton=1").fetchone()
@@ -181,8 +183,9 @@ class SemanticIndex:
             if vectors is None or not self._publish(rows, vectors, version, cache_key):
                 return
         entries = tuple(
-            (Passage(title, url, quote, anchor, set(json.loads(heading)), set(json.loads(body)), fragment_id), vector)
-            for (_, title, url, quote, anchor, heading, body, fragment_id), vector in zip(rows, vectors)
+            (Passage(title, url, quote, anchor, set(json.loads(heading)), set(json.loads(body)),
+                     fragment_id, collection, page), vector)
+            for (_, title, url, quote, anchor, heading, body, fragment_id, collection, page), vector in zip(rows, vectors)
         )
         self._snapshot = Snapshot(version, entries, len(vectors[0]), {p.fragment_id: p for p, _ in entries})
         self._building_state = "indexing"

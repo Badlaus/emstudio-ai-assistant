@@ -80,11 +80,17 @@ class Passage:
     heading_terms: set
     body_terms: set
     fragment_id: str = ""
+    collection: str = "help"
+    page: int | None = None
 
     def source(self):
         source = {"title": self.title, "url": self.url, "quote": self.quote}
         if self.local_anchor:
             source["local_anchor"] = self.local_anchor
+        if self.collection and self.collection != "help":
+            source["collection"] = self.collection
+        if self.page is not None:
+            source["page"] = self.page
         return source
 
 
