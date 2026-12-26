@@ -1,0 +1,26 @@
+<dialog id="sdk" aria-labelledby="sdk-title">
+  <header>
+    <button id="sdk-close" type="button" class="secondary">К чату</button>
+    <h2 id="sdk-title">Инструменты SDK</h2>
+    <p id="sdk-count" class="muted"></p>
+  </header>
+  <div id="sdk-shortcuts">
+    <button id="sdk-check" type="button">Проверить доступ</button>
+    <button data-sdk="project.summary">Проект</button>
+    <button data-sdk="project.variables">Переменные</button>
+    <button data-sdk="results.list">Результаты</button>
+    <button data-sdk="host.capabilities">Решатели</button>
+  </div>
+  <label for="sdk-search">Найти метод</label>
+  <input type="search" id="sdk-search" placeholder="Например, материалы или results.sparam">
+  <select id="sdk-method" aria-label="Метод Studio"></select>
+  <p id="sdk-access"></p>
+  <label for="sdk-params" id="sdk-schema"></label>
+  <textarea id="sdk-params" rows="3" spellcheck="false" aria-label="Параметры JSON"></textarea>
+  <div class="controls">
+    <button id="sdk-run" type="button">Выполнить</button>
+    <button id="sdk-reset" type="button" class="secondary">Очистить</button>
+  </div>
+  <p id="sdk-status" role="status"></p>
+  <pre id="sdk-result" tabindex="0" aria-label="Ответ Studio"></pre>
+</dialog>

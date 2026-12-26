@@ -3,6 +3,7 @@ from contextlib import closing
 import json
 from pathlib import Path
 import sqlite3
+import subprocess
 import tempfile
 import unittest
 from unittest.mock import patch
@@ -73,6 +74,22 @@ class KnowledgeStoreTests(unittest.TestCase):
         self.assertEqual(self.store.find({"question": "красный маркер", "collection": "domain"})["candidates"], [])
         self.assertEqual(self.store.find({"question": "красный маркер", "collection": "help"})["candidates"][0]["local_anchor"], "marker-1")
         self.assertEqual(self.store.find({"question": "добротность резонатора"})["candidates"][0]["collection"], "domain")
+
+    def test_index_workflow_preserves_collection_and_page(self):
+        self.write_domain_source()
+        batch = self.store.documents()
+        workflow = Path(__file__).resolve().parents[1] / "workflows/emstudio-index.json"
+        nodes = json.loads(workflow.read_text(encoding="utf-8"))["nodes"]
+        split, collect = [n["parameters"]["jsCode"] for n in nodes if n["type"] == "n8n-nodes-base.code"]
+        script = """
+          const batch = JSON.parse(require("fs").readFileSync(0, "utf8"));
+          const rows = (function ($input) { %s })({first: () => ({json: batch})});
+          const result = (function ($input) { %s })({all: () => rows});
+          console.log(JSON.stringify(result[0].json));
+        """ % (split, collect)
+        payload = subprocess.check_output(["node", "-e", script], input=json.dumps(batch), text=True)
+        plan = self.store.prepare(json.loads(payload))
+        self.assertTrue(any(f["collection"] == "domain" and f["page"] == 8 for f in plan["fragments"]))
 
     def test_incomplete_prepare_or_publish_keeps_the_old_index(self):
         original = self.store.status()

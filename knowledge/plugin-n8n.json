@@ -1,0 +1,26 @@
+{
+  "title": "Вебхук n8n из плагина",
+  "topic": "plugin-n8n",
+  "url": "https://emstudio.online/",
+  "export_date": "2026-12-26",
+  "sections": [
+    {
+      "title": "Вебхук n8n из плагина",
+      "text": "Для примера нужна сборка Studio с методом n8n.post. Откройте свою Studio по HTTPS. В примере её адрес https://studio.example.org. Из окна плагина вопрос передаётся через мост SDK. Сервер Studio отправляет POST в n8n по локальному HTTP и возвращает JSON в окно.\n\nДля процесса Studio адрес 127.0.0.1 указывает на его собственный хост. Если Studio работает на сервере, а n8n запущен на вашем ноутбуке, потребуется отдельный канал между ними.",
+      "url": "https://emstudio.online/",
+      "local_anchor": "plugin-n8n-1"
+    },
+    {
+      "title": "Вебхук n8n из плагина / Что добавить в окно плагина",
+      "text": "Возьмите свой плагин или шаблон acme.hello из SDK. Добавьте кнопку и поле для ответа в HTML окна. Запишите ui/mom3d-plugin.js перед ui/app.js в списке windows[].scripts манифеста.\n\n<button id=\"ask\" type=\"button\">Спросить n8n</button>\n<output id=\"answer\"></output>\n\nПоместите обработчик кнопки в ui/app.js.\n\ndocument.querySelector(\"#ask\").onclick = async () => {\n  const output = document.querySelector(\"#answer\");\n  try {\n    const reply = await mom3d.call(\"n8n.post\", {\n      body: { question: \"Как рассчитать S11?\" }\n    });\n    output.textContent = reply.answer;\n  } catch (error) {\n    output.textContent = error.message;\n  }\n};",
+      "url": "https://emstudio.online/",
+      "local_anchor": "plugin-n8n-2"
+    },
+    {
+      "title": "Вебхук n8n из плагина / Настройка пробного вызова",
+      "text": "1. Запустите n8n на хосте Studio. Для этой пробы вебхук должен слушать только 127.0.0.1. Добавьте узел Webhook с методом POST и путём emstudio. В поле Respond выберите Using 'Respond to Webhook' node. В поле Authentication задайте None.\n2. Соедините выход Webhook со входом Respond to Webhook. В поле Respond With выберите JSON и вставьте {\"answer\":\"Связь со Studio работает\"} в Response Body.\n3. Добавьте n8n.post в permissions файла plugin.json. Попросите администратора установить плагин через plugins.lock и указать в users учётные записи с доступом. Вызов доступен только установленным плагинам.\n4. Возьмите путь из Test URL узла Webhook. Администратор задаёт адрес в окружении службы шлюза. В примере n8n слушает порт 5678. MOM3D_N8N_WEBHOOK_URL=http://127.0.0.1:5678/webhook-test/emstudio После настройки администратор перезапускает шлюз и процессы Studio.\n\nОткройте установленный плагин в Studio. В n8n нажмите Listen for Test Event, затем нажмите «Спросить n8n» в плагине. При настройках по умолчанию Studio попросит разрешить вызов. После подтверждения в окне появится «Связь со Studio работает».\n\nДля постоянной работы опубликуйте сценарий в n8n. Администратор подставляет путь из Production URL и перезапускает шлюз и процессы Studio. В примере это http://127.0.0.1:5678/webhook/emstudio. Все пользователи с доступом к плагину обращаются к одному вебхуку. Он должен вернуть JSON за 60 секунд. Документация n8n о вебхуках.",
+      "url": "https://emstudio.online/",
+      "local_anchor": "plugin-n8n-3"
+    }
+  ]
+}

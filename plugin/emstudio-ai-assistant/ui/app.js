@@ -1,6 +1,6 @@
 (function () {
   'use strict';
-  const APP_VERSION = '0.2.1';
+  const APP_VERSION = document.getElementById('sdk-open')?.dataset.version || '0.2.1';
   const MAX_QUESTION = 2000;
   const el = id => document.getElementById(id);
   const bridge = el('bridge');

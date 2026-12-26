@@ -201,6 +201,10 @@ def rank(question, passages, weights, limit):
         ) + 0.2 * len(body_hits)
         if subsection and subsection.issubset(heading_hits):
             score += 1.8 * sum(weights[t] for t in sorted(subsection))
+        elif "провер" in heading_hits and "провер" in subsection:
+            # Вопрос о проверке требует раздела проверки, даже если название
+            # примера в пошаговой инструкции совпадает дословно.
+            score += 1.8 * weights["провер"]
         literal = passage.quote.lower().replace("ё", "е")
         score += 2.5 * sum(bool(phrase.search(literal)) for phrase in phrases)
         if " | " in literal and "\n" not in literal:

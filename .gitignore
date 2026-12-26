@@ -19,8 +19,15 @@ __pycache__/
 venv/
 .pytest_cache/
 
-# Domain knowledge documents (kept out of git)
-knowledge/domain-*.json
+# Публичная база содержит только JSON официальной справки.
+/knowledge/*
+!/knowledge/*.json
+/knowledge/domain-*.json
+/data/
+# Локальные отчёты могут содержать выдержки из закрытых коллекций.
+/docs/studio-analysis.md
+/docs/studio-probes.csv
+/docs/studio-coverage.csv
 
 # Runtime databases
 *.sqlite

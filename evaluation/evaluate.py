@@ -3,7 +3,7 @@
 import argparse
 from collections import Counter
 from contextlib import closing
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 from hashlib import sha256
 import json
 from math import ceil
@@ -47,8 +47,11 @@ def validate(dataset, fragments):
         return [p for p in (ROOT / "knowledge").glob("*.json")
                 if json.loads(p.read_bytes()).get("collection", "help") == "help"]
 
-    require(all(json.loads(p.read_bytes())["export_date"] == dataset["export_date"]
-                for p in help_articles()), "Другая дата справки")
+    # Дата набора фиксирует исходный эталон. На новом экспорте сверяем
+    # каждую опорную цитату и её якорь ниже, сохраняя исходный хеш вопросов.
+    dates = {date.fromisoformat(json.loads(p.read_bytes())["export_date"]) for p in help_articles()}
+    require(len(dates) == 1 and min(dates) >= date.fromisoformat(dataset["export_date"]),
+            "Экспорт справки смешанный или старше эталона")
     guide = (ROOT / "guide.html").read_text(encoding="utf-8")
     labels = {}
     for case in cases:

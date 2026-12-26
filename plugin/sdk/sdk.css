@@ -1,0 +1,35 @@
+#sdk-open, #sdk-close { float: right; margin-left: 8px; }
+#sdk {
+  box-sizing: border-box;
+  width: min(96vw, 840px);
+  height: 96vh;
+  max-width: 100vw;
+  max-height: 100vh;
+  padding: 16px;
+  background: var(--surface, #fff);
+  color: var(--text, #182131);
+  border: 1px solid var(--border, #c9d2dc);
+  border-radius: 12px;
+  overflow: auto;
+}
+#sdk[open] { display: flex; flex-direction: column; gap: 8px; }
+#sdk::backdrop { background: rgb(0 0 0 / 40%); }
+#sdk h2 { font-size: 17px; margin: 0; }
+#sdk p { margin: 0; }
+#sdk-shortcuts { display: flex; gap: 6px; flex-wrap: wrap; }
+#sdk-shortcuts button { font-size: 12px; padding: 6px 10px; }
+#sdk select, #sdk input, #sdk-result {
+  font: inherit;
+  color: inherit;
+  background: var(--bg, var(--surface, #fff));
+  padding: 7px;
+  border: 1px solid var(--border, #c9d2dc);
+  border-radius: 6px;
+  min-width: 0;
+}
+#sdk label, #sdk p { font-size: 12px; overflow-wrap: anywhere; }
+#sdk #sdk-result, #sdk-params { font: 12px/1.45 monospace; }
+#sdk-result { flex: 1 0 95px; overflow: auto; margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+#sdk-access[data-confirm="true"] { font-weight: bold; color: var(--warn, #ac5811); }
+#sdk-status[data-error="true"] { color: var(--bad, #ba2020); }
+#sdk > :not(pre) { flex-shrink: 0; }

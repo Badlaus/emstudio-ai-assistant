@@ -108,6 +108,31 @@ class ManifestTests(unittest.TestCase):
             self.assertEqual(ids["emstudio-ai-assistant-v0_2_1.zip"], "emstudio.ai-assistant")
             self.assertEqual(ids["emstudio-ai-assistant-personal-v0_2_1.zip"], "bvs.ai-assistant")
 
+    def test_sdk_package(self):
+        import tempfile
+        import zipfile
+        catalog = json.loads((HERE.parent / "sdk/catalog.json").read_text(encoding="utf-8"))
+        self.assertEqual(len({row[0] for row in catalog}), 107)
+        with tempfile.TemporaryDirectory() as temporary:
+            subprocess.run(["python3", "-B", str(HERE.parent / "build.py"),
+                            "--only", "sdk", "--out-dir", temporary], check=True, capture_output=True)
+            archive, = Path(temporary).glob("*.zip")
+            with zipfile.ZipFile(archive) as package:
+                self.assertIsNone(package.testzip())
+                package.extractall(temporary)
+            root = Path(temporary) / "bvs-ai-assistant-sdk"
+            manifest = json.loads((root / "plugin.json").read_text(encoding="utf-8"))
+            self.assertEqual(manifest["id"], "bvs.ai-assistant-sdk")
+            self.assertEqual(len(manifest["permissions"]), 13)
+            self.assertEqual(set(manifest["permissions"]), {r[1] for r in catalog if r[1]})
+            window = manifest["windows"][0]
+            for path in [*window["styles"], *window["scripts"]]:
+                self.assertTrue((root / path).is_file())
+            html = (root / window["html"]).read_text(encoding="utf-8")
+            self.assertIn('id="sdk-open"', html)
+            self.assertIn('id="sdk"', html)
+            subprocess.run(["node", str(HERE / "test_sdk.cjs"), str(root / "ui/sdk.js")], check=True)
+
     def test_ui_behaviour(self):
         result = subprocess.run(
             ["node", str(HERE / "test_ui.cjs")], capture_output=True, text=True

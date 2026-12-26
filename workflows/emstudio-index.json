@@ -59,7 +59,7 @@
       ],
       "parameters": {
         "mode": "runOnceForAllItems",
-        "jsCode": "const { documents, source_version } = $input.first().json;\nif (!Array.isArray(documents) || documents.length === 0) {\n  throw new Error('Список документов пуст.');\n}\nreturn documents.flatMap(doc => doc.sections.map((section, index) => {\n  const heading = section.title.trim();\n  return {\n    json: {\n      source_version,\n      section: {\n        document_id: doc.id,\n        ordinal: index + 1,\n        title: heading.startsWith(doc.title) ? heading : doc.title + ' — ' + heading,\n        heading,\n        url: section.url || doc.url,\n        local_anchor: section.local_anchor || '',\n        text: section.text,\n      },\n    },\n  };\n}));"
+        "jsCode": "const { documents, source_version } = $input.first().json;\nif (!Array.isArray(documents) || documents.length === 0) {\n  throw new Error('Список документов пуст.');\n}\nreturn documents.flatMap(doc => doc.sections.map((section, index) => {\n  const heading = section.title.trim();\n  return {\n    json: {\n      source_version,\n      section: {\n        document_id: doc.id,\n        ordinal: index + 1,\n        title: heading.startsWith(doc.title) ? heading : doc.title + ' — ' + heading,\n        heading,\n        url: section.url || doc.url,\n        local_anchor: section.local_anchor || '',\n        text: section.text,\n        collection: doc.collection || 'help',\n        page: section.page ?? null,\n      },\n    },\n  };\n}));"
       }
     },
     {
@@ -130,7 +130,7 @@
         "width": 1080,
         "height": 235,
         "color": 4,
-        "content": "## Как обновляется справка EMStudio\n\n**Источник.** n8n читает 26 статей из /app/knowledge и передаёт подразделы в Python для подготовки фрагментов.\n\n**База.** В томе knowledge_data лежит /data/knowledge.sqlite3 с цитатами, ссылками, терминами и диагностическими строками. Тексты и их версия обновляются одной транзакцией.\n\n**Поиск по смыслу.** При включённом гибридном поиске Python строит векторы для опубликованной версии в фоне. Пока они готовятся, справка доступна через поиск по словам."
+        "content": "## Как обновляется справка EMStudio\n\n**Источник.** n8n читает справку и локальные коллекции из /app/knowledge и передаёт подразделы в Python для подготовки фрагментов.\n\n**База.** В томе knowledge_data лежит /data/knowledge.sqlite3 с цитатами, ссылками, терминами и диагностическими строками. Тексты и их версия обновляются одной транзакцией.\n\n**Поиск по смыслу.** При включённом гибридном поиске Python строит векторы для опубликованной версии в фоне. Пока они готовятся, справка доступна через поиск по словам."
       }
     }
   ],
@@ -206,6 +206,6 @@
     "executionOrder": "v1"
   },
   "active": false,
-  "versionId": "15c67b17-a772-403c-8386-87d7fb99cdd8",
+  "versionId": "1481f923-3ea4-4f71-893d-f3f35c1f65ee",
   "tags": []
 }
